@@ -125,7 +125,7 @@ def manual(op):
    if 'title' in raw:
     a['groupProtected']=True; a['groupAliases']=sorted(set(a.get('groupAliases',[]))|{Q.groupkey(old['title']),Q.groupkey(a['title'])})
    excluded.extend(set(identity(old))-set(identity(a))); rows[rows.index(old)]=a
-  else: rows.append(a); data['excluded']=[x for x in excluded if x not in identity(a)]
+  else: rows.append(a); excluded[:]=[x for x in excluded if x not in identity(a)]
  data['lastManual']=stamp()
 
 def admin_manage(op):
@@ -194,7 +194,7 @@ def admin_manage(op):
     b={k:copy.deepcopy(a[k]) for k in ('org','level','category') if k in a}; b.update(source); b.update(raw)
     b['id']='M'+hashlib.sha256(('split:'+source['url']).encode()).hexdigest()[:10]
     if any(x['id']==b['id'] for x in rows): raise ValueError('拆分编号冲突')
-    b['sources']=[source]; b['manualFields']=list(raw); b['isNew']=False
+    b['hidden']=hidden(a); b['sources']=[source]; b['manualFields']=list(raw); b['isNew']=False
     refresh(b,raw); rows.append(b)
  data['lastManual']=stamp(); print('管理操作成功:',op,ids)
 
@@ -358,71 +358,86 @@ def clean_history():
  data['reviewQueue']=[dict(item=a,reason=reason) for a,(b,reason) in zip(old,results) if reason and reason!='非申报通知']
  data['lastCleanup']=stamp(); print('历史清洗:',len(old),'保留',len(rows),'待复核',len(data['reviewQueue']))
 
+def require(ok,msg):
+ if not ok: raise RuntimeError('操作校验失败: '+msg)
+
+def execute(op):
+ global excluded
+ before=copy.deepcopy(rows)
+ ids=list(dict.fromkeys(x for x in re.split(r'[,，、;；\s]+',os.environ.get('ITEM_ID','').strip()) if x))
+ url=os.environ.get('FIELD_URL','').strip()
+ print('操作:',op,'编号:',ids,flush=True)
+ if op=='crawl': crawl()
+ elif op=='clean': clean_history()
+ elif op in ('add','edit','delete','smart'): manual(op)
+ elif op in ('merge','split','edit_source','delete_source'): admin_manage(op)
+ elif op in ('hide','unhide'):
+  if len(ids)!=1: raise ValueError('请填写一个奖项编号')
+  hits=[a for a in rows if a['id']==ids[0]]
+  if len(hits)!=1: raise ValueError('编号不存在或不唯一: '+ids[0])
+  if op=='unhide' and is_test(hits[0]): raise ValueError('系统测试条目禁止公开展示')
+  hits[0]['hidden']=op=='hide'; hits[0]['manual']=True; data['lastManual']=stamp()
+ elif op!='publish': raise ValueError('未知操作')
+ # Manual actions and publish never run automatic grouping a second time.
+ if op in ('crawl','clean'):
+  private=[a for a in rows if hidden(a)]
+  rows[:]=Q.merge([a for a in rows if not hidden(a)])+private
+ elif op in ('add','smart'):
+  # Group new public additions only; preserve existing IDs for admin operations.
+  new=[a for a in rows if a['id'] not in {b['id'] for b in before}]
+  for a in new:
+   if is_test(a): a['hidden']=True
+   elif not a.get('hidden'):
+    matches=[b for b in before if not hidden(b) and Q.groupkey(a['title']) and Q.groupkey(a['title']) in {Q.groupkey(b['title']),*b.get('groupAliases',[])}]
+    if len(matches)==1:
+     target=next(b for b in rows if b['id']==matches[0]['id']); target.setdefault('sources',[Q.snapshot(target)])
+     target['sources'].extend(x for x in a.get('sources',[Q.snapshot(a)]) if x['url'] not in {y['url'] for y in target['sources']}); target['updated']=True; rows.remove(a)
+ for a in rows:
+  if is_test(a): a['hidden']=True
+ byid={a['id']:a for a in rows}
+ if len(byid)!=len(rows): raise ValueError('数据库存在重复编号，停止发布')
+ oldby={a['id']:a for a in before}
+ if op=='merge':
+  require(ids[0] in byid and all(i not in byid for i in ids[1:]),'合并后的编号不正确')
+  require(set().union(*(set(identity(oldby[i])) for i in ids)) <= set(identity(byid[ids[0]])),'来源丢失')
+  require(len(rows)==len(before)-len(ids)+1,'合并数量不正确')
+ elif op=='delete':
+  require(ids and ids[0] not in byid,'删除条目仍存在')
+  target=oldby.get(ids[0]) or next((a for a in before if ids[0] in [x.get('id') for x in a.get('sources',[])]),None)
+  require(target is not None and target['id'] not in byid,'删除目标仍存在')
+  require(set(identity(target))<=set(excluded),'未排除全部来源')
+ elif op=='split':
+  require(len(rows)==len(before)+1 and urlkey(url) not in identity(byid[ids[0]]),'拆分未成功')
+  require(any(urlkey(url) in identity(a) for a in rows if a['id'] not in oldby),'拆分来源丢失')
+ elif op=='delete_source':
+  require(urlkey(url) not in identity(byid[ids[0]]) and urlkey(url) in excluded,'来源删除未成功')
+ elif op in ('edit','edit_source','merge'):
+  pass
+ if op in ('edit','edit_source','merge'):
+  target=byid.get(ids[0]) or next((a for a in rows if ids[0] in [x.get('id') for x in a.get('sources',[])]),None)
+  require(target is not None,'修改目标丢失')
+  if op=='edit_source': target=next(x for x in target['sources'] if urlkey(x['url'])==urlkey(url))
+  for field in ('title','org','level','category','published','deadline'):
+   value=os.environ.get('FIELD_'+field.upper(),'').strip()
+   if value: require(target.get(field)==('' if value=='清空' and field in ('published','deadline') else value),field+' 未保存')
+ if op in ('hide','unhide'): require(hidden(byid[ids[0]])==(op=='hide'),'可见状态错误')
+
+ print('单项校验通过:',op,'操作前:',len(before),'操作后:',len(rows),flush=True)
+
+ # Keep shared exclusion references consistent after manual additions.
+ excluded=data.setdefault('excluded',[])
+
 op=os.environ.get('OP','publish').strip(); event=os.environ.get('GITHUB_EVENT_NAME','')
 if event=='schedule':
  op='crawl' if (now.date()-anchor).days>=0 and (now.date()-anchor).days%14==0 else 'publish'
 for a in rows:
  if is_test(a): a['hidden']=True
 before=copy.deepcopy(rows)
-ids=list(dict.fromkeys(x for x in re.split(r'[,，、;；\s]+',os.environ.get('ITEM_ID','').strip()) if x))
-url=os.environ.get('FIELD_URL','').strip()
-print('操作:',op,'编号:',ids,flush=True)
-if op=='crawl': crawl()
-elif op=='clean': clean_history()
-elif op in ('add','edit','delete','smart'): manual(op)
-elif op in ('merge','split','edit_source','delete_source'): admin_manage(op)
-elif op in ('hide','unhide'):
- if len(ids)!=1: raise ValueError('请填写一个奖项编号')
- hits=[a for a in rows if a['id']==ids[0]]
- if len(hits)!=1: raise ValueError('编号不存在或不唯一: '+ids[0])
- if op=='unhide' and is_test(hits[0]): raise ValueError('系统测试条目禁止公开展示')
- hits[0]['hidden']=op=='hide'; hits[0]['manual']=True; data['lastManual']=stamp()
-elif op!='publish': raise ValueError('未知操作')
-# Manual actions and publish never run automatic grouping a second time.
-if op in ('crawl','clean'):
- private=[a for a in rows if hidden(a)]
- rows[:]=Q.merge([a for a in rows if not hidden(a)])+private
-elif op in ('add','smart'):
- # Group new public additions only; preserve existing IDs for admin operations.
- new=[a for a in rows if a['id'] not in {b['id'] for b in before}]
- for a in new:
-  if is_test(a): a['hidden']=True
-  elif not a.get('hidden'):
-   matches=[b for b in before if not hidden(b) and Q.groupkey(a['title']) and Q.groupkey(a['title']) in {Q.groupkey(b['title']),*b.get('groupAliases',[])}]
-   if len(matches)==1:
-    target=next(b for b in rows if b['id']==matches[0]['id']); target.setdefault('sources',[Q.snapshot(target)])
-    target['sources'].extend(x for x in a.get('sources',[Q.snapshot(a)]) if x['url'] not in {y['url'] for y in target['sources']}); target['updated']=True; rows.remove(a)
-for a in rows:
- if is_test(a): a['hidden']=True
-byid={a['id']:a for a in rows}
-if len(byid)!=len(rows): raise ValueError('数据库存在重复编号，停止发布')
-oldby={a['id']:a for a in before}
-def require(ok,msg):
- if not ok: raise RuntimeError('操作校验失败: '+msg)
-if op=='merge':
- require(ids[0] in byid and all(i not in byid for i in ids[1:]),'合并后的编号不正确')
- require(set().union(*(set(identity(oldby[i])) for i in ids)) <= set(identity(byid[ids[0]])),'来源丢失')
- require(len(rows)==len(before)-len(ids)+1,'合并数量不正确')
-elif op=='delete':
- require(ids and ids[0] not in byid,'删除条目仍存在')
- target=oldby.get(ids[0]) or next((a for a in before if ids[0] in [x.get('id') for x in a.get('sources',[])]),None)
- require(target is not None and target['id'] not in byid,'删除目标仍存在')
- require(set(identity(target))<=set(excluded),'未排除全部来源')
-elif op=='split':
- require(len(rows)==len(before)+1 and urlkey(url) not in identity(byid[ids[0]]),'拆分未成功')
- require(any(urlkey(url) in identity(a) for a in rows if a['id'] not in oldby),'拆分来源丢失')
-elif op=='delete_source':
- require(urlkey(url) not in identity(byid[ids[0]]) and urlkey(url) in excluded,'来源删除未成功')
-elif op in ('edit','edit_source','merge'):
- pass
-if op in ('edit','edit_source','merge'):
- target=byid.get(ids[0]) or next((a for a in rows if ids[0] in [x.get('id') for x in a.get('sources',[])]),None)
- require(target is not None,'修改目标丢失')
- if op=='edit_source': target=next(x for x in target['sources'] if urlkey(x['url'])==urlkey(url))
- for field in ('title','org','level','category','published','deadline'):
-  value=os.environ.get('FIELD_'+field.upper(),'').strip()
-  if value: require(target.get(field)==('' if value=='清空' and field in ('published','deadline') else value),field+' 未保存')
-if op in ('hide','unhide'): require(hidden(byid[ids[0]])==(op=='hide'),'可见状态错误')
+if op=='batch':
+ import batch_ops
+ batch_ops.run(data, rows, execute, stamp)
+else:
+ execute(op)
 data['awards']=rows; data['excluded']=sorted(set(data.get('excluded',[]))); data['nextRun']=next_run(); data['repository']=os.environ.get('GITHUB_REPOSITORY',data.get('repository',''))
 data['dataVersion']=os.environ.get('GITHUB_RUN_ID','local')+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','1')+'-'+hashlib.sha256(json.dumps(rows,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:12]
 public={k:data[k] for k in ('siteName','org','updateCycle','notice','categories','portals','lastCrawl','lastManual','lastCleanup','nextRun','repository','dataVersion') if k in data}

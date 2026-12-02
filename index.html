@@ -448,7 +448,7 @@
   document.getElementById("admin-toggle").addEventListener("click", function () {
     var repo = DATA.repository;
     if (!repo) { alert("部署后可使用 GitHub 管理入口"); return; }
-    window.open("https://github.com/" + repo + "/actions/workflows/update.yml", "_blank", "noopener");
+    window.open("admin.html", "_blank", "noopener");
   });
   render();
 })();
