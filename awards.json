@@ -713,7 +713,7 @@
       "level": "社会力量",
       "category": "协会奖项",
       "published": "2026-12-02",
-      "deadline": "2027-02-28",
+      "deadline": "2027-03-15",
       "url": "https://example.com/awards-test-2027",
       "id": "M31f0319611",
       "manual": true,
@@ -723,7 +723,7 @@
     }
   ],
   "lastCrawl": "2026-12-02 21:02:59 (UTC+8)",
-  "lastManual": "2026-12-02 21:43:07 (UTC+8)",
+  "lastManual": "2026-12-02 21:51:32 (UTC+8)",
   "nextRun": "2026-12-06 08:17 (UTC+8)",
   "excluded": [],
   "repository": "liyx3334/awards-bulletin",
