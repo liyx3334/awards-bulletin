@@ -15,6 +15,12 @@ window.AWARDS_DATA = {
       "url": "https://gdstc.gd.gov.cn/pro/tzgg/"
     }
   ],
+  "lastCrawl": "2026-12-02 22:48:34 (UTC+8)",
+  "lastManual": "2026-12-02 23:34:21 (UTC+8)",
+  "lastCleanup": "2026-12-02 23:13:25 (UTC+8)",
+  "nextRun": "2026-12-06 08:17 (UTC+8)",
+  "repository": "liyx3334/awards-bulletin",
+  "dataVersion": "46919146919-1-5560c11dab39",
   "awards": [
     {
       "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
@@ -1964,55 +1970,5 @@ window.AWARDS_DATA = {
       ],
       "dateConflict": true
     }
-  ],
-  "lastCrawl": "2026-12-02 22:48:34 (UTC+8)",
-  "lastManual": "2026-12-02 23:34:21 (UTC+8)",
-  "nextRun": "2026-12-06 08:17 (UTC+8)",
-  "repository": "liyx3334/awards-bulletin",
-  "crawlReport": {
-    "success": 7,
-    "failed": [
-      "中国商业联合会"
-    ],
-    "added": 22,
-    "search": {
-      "Bing RSS": {
-        "planned": 57,
-        "queries": 57,
-        "results": 566,
-        "added": 0,
-        "errors": 0,
-        "empty": 0,
-        "skipped": 0
-      },
-      "百度": {
-        "planned": 62,
-        "queries": 62,
-        "results": 0,
-        "added": 0,
-        "errors": 0,
-        "empty": 62,
-        "skipped": 0
-      },
-      "Google": {
-        "planned": 58,
-        "queries": 58,
-        "results": 0,
-        "added": 0,
-        "errors": 0,
-        "empty": 58,
-        "skipped": 0
-      },
-      "DuckDuckGo": {
-        "planned": 53,
-        "queries": 53,
-        "results": 96,
-        "added": 20,
-        "errors": 0,
-        "empty": 43,
-        "skipped": 0
-      }
-    }
-  },
-  "lastCleanup": "2026-12-02 23:13:25 (UTC+8)"
+  ]
 };
