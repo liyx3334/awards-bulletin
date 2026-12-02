@@ -118,7 +118,6 @@ window.AWARDS_DATA = {
   ],
   "lastCrawl": null,
   "lastManual": null,
-  "nextRun": "2026-12-06 08:17",
-  "excluded": [],
-  "repository": ""
+  "nextRun": "2026-12-06 08:17 (UTC+8)",
+  "repository": "liyx3334/awards-bulletin"
 };
