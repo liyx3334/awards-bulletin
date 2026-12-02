@@ -20,7 +20,9 @@ def canonical(t):
  t=re.sub(r'年(?:度)?(?=\s*[^月日\d])','年度',t,count=1) if re.match(r'20\d{2}年',t) else t
  t=re.sub(r'(?:申报|提名|推荐)(?:工作)?的通知$',lambda m:re.match(r'申报|提名|推荐',m[0])[0]+'通知',t)
  if t.endswith('奖的通知'): t=t[:-3]+'申报通知'
- return t.strip(' :!。')
+ # Strip descriptive application-guide tails without removing named sub-awards or batches.
+ t=re.sub(r'(?<=奖)\s*(?:申报|申请|提名|推荐)(?:时间|条件|要求|指南|流程|须知|工作安排)[^。]*$', '申报通知',t)
+ return t.strip(' :!。，,')
 def groupkey(t):
  t=canonical(t)
  t=re.sub(r'[“”"《》\s]','',t)
@@ -39,11 +41,11 @@ def dates(text, publication=''):
   try: return date(int(m[1] or year),int(m[2]),int(m[3])).isoformat()
   except (ValueError,TypeError): return ''
  pub=publication if re.fullmatch(r'20\d{2}-\d{2}-\d{2}',publication or '') else ''
- m=re.search(r'(?:发布(?:日期|时间)|发表时间|发布于|成文日期|印发日期|发文日期|通知日期)\s*[:：]?\s*('+FULL+r')',text)
+ m=re.search(r'(?:发布(?:日期|时间)|发表时间|发布于)\s*[:：]?\s*('+FULL+r')',text)
  if m and not pub: pub=parse(re.fullmatch(D,m[1]))
  # Signature may be followed by attachment names, editor details, or contact text.
  sig=list(re.finditer(r'(?:学会|协会|联合会|基金会|科技厅|科技局|办公室|委员会|科学技术部|秘书处|工作委员会|奖励办)\s*['+r'：:]*\s*('+FULL+r')(?=\s|$|[。])',text))
- if sig: pub=parse(re.fullmatch(D,sig[-1][1])) or pub
+ # A signature date is not the website publication date.
  points=[]
  # Keep sentences together across HTML inline elements; headings carry context.
  for clause in re.split(r'[。；;\n]+',text):
@@ -86,16 +88,71 @@ def dates(text, publication=''):
  if extensions and len({x['date'] for x in extensions})==1 and len({x['type'] for x in main})==1: main=extensions
  return pub, min((x['date'] for x in main),default=''),points
 
-def extract(doc, hint, url, smart):
+def full_date(value):
+ m=re.search(FULL,unicodedata.normalize('NFKC',str(value or '')))
+ if m:
+  parts=re.findall(r'\d+',m[0])
+  try: return date(*map(int,parts)).isoformat()
+  except ValueError: pass
+ return ''
+
+def publication_date(doc,title):
+ import json
+ # Explicit publication labels near the title, then publication-specific metadata.
+ label=r'(?:发布(?:日期|时间)|发表(?:日期|时间)|刊登(?:日期|时间)|发布时间|发布于|发布日期|登出日期|上线时间)\s*[:：]?\s*('+FULL+r')'
+ for h in doc.select('h1,h2,h3,.article-title,.news-title,#title'):
+  if clean(h.get_text(' ',strip=True))!=title: continue
+  for node in list(h.next_siblings)[:8]:
+   if not hasattr(node,'get_text'): continue
+   v=node.get_text(' ',strip=True)
+   if len(v)>240: break
+   m=re.search(label,v)
+   if m: return full_date(m[1])
+   if re.fullmatch(r'\s*'+FULL+r'\s*(?:\d{1,2}:\d{2}(?::\d{2})?)?\s*',v): return full_date(v)
+ for meta in doc.find_all('meta'):
+  name=str(meta.get('property') or meta.get('name') or meta.get('itemprop') or '').lower()
+  if name in ('article:published_time','pubdate','publishdate','publish_date','datepublished','publish_time','publication_date','dc.date.issued','articledate','og:published_time'):
+   v=full_date(meta.get('content')); 
+   if v: return v
+ for script in doc.select('script[type="application/ld+json"]'):
+  try:
+   obj=json.loads(script.get_text())
+   def walk(x):
+    if isinstance(x,dict):
+     if x.get('datePublished'): yield x['datePublished']
+     for v in x.values(): yield from walk(v)
+    elif isinstance(x,list):
+     for v in x: yield from walk(v)
+   ds={full_date(v) for v in walk(obj)}-{''}
+   if len(ds)==1: return next(iter(ds))
+  except (ValueError,TypeError): pass
+ for x in doc.select('.publish-time,.pubtime,.article-date,.news-date,.publish-date,.pubdate,#pubtime,#publishTime,time[itemprop="datePublished"],.article-info,.news-info'):
+  v=x.get('datetime') or x.get_text(' ',strip=True)
+  if len(v)<180 and not re.search('更新|修改|截止',v):
+   d=full_date(v)
+   if d: return d
+ text=doc.get_text(' ',strip=True); pos=text.find(title)
+ if pos>=0:
+  m=re.search(label,text[pos+len(title):pos+len(title)+240])
+  if m: return full_date(m[1])
+ return ''
+
+def listing_date(link):
+ # Accept only dates in the same list item / table row, not nearby notices.
+ for parent in (link,link.parent,link.find_parent(['li','tr'])):
+  if parent is None: continue
+  text=parent.get_text(' ',strip=True)
+  if len(text)>350 or len(parent.find_all('a',href=True))>2: continue
+  ds={full_date(m[0]) for m in re.finditer(FULL,text)}-{''}
+  if len(ds)==1: return next(iter(ds))
+ return ''
+
+def extract(doc, hint, url, smart, listing_pub=''):
  heading=next((x.get_text(' ',strip=True) for x in doc.select('h1, h2.article-title, .article-title, .news-title, #title, .TRS_Editor + h1') if len(x.get_text(strip=True))>8), '')
  meta=doc.find('meta',property='og:title'); heading=heading or (meta.get('content','') if meta else '') or (doc.title.get_text(' ',strip=True) if doc.title else '')
  title=clean(heading or hint)
  if not eligible(title) or re.search(r'\.\.\.|…',title): raise ValueError('非申报通知或标题不完整: '+title)
- page_pub=''
- for x in doc.select('time[datetime], .publish-time, .pubtime, .article-date, .news-date, .publish-date, .pubdate, .date, .info, .article-info, .news-info, #pubtime, #publishTime'):
-  value=x.get('datetime') or x.get_text(' ',strip=True); m=re.search(FULL,value) if x.name=='time' or len(value)<100 else None
-  if m:
-   page_pub=dates('发布日期:'+m[0])[0]; break
+ page_pub=publication_date(doc,title) or listing_pub
  for x in doc.select('script,style,nav,header,footer,aside,.breadcrumb,.related,.recommend'): x.decompose()
  body=doc.select_one('article, #article, #content, .article-content, .news-content, .TRS_Editor, .v_news_content, .wp_articlecontent, #vsb_content') or doc.body or doc
  # Separate block elements but preserve inline dates and sentence fragments.
@@ -106,23 +163,12 @@ def extract(doc, hint, url, smart):
  text=re.sub(r'(?<=\d)\s+(?=[年月日号])','',text)
  text=re.sub(r'(?<=[年月])\s+(?=\d)','',text)
  text=re.sub(r'[ \t]+',' ',text)
- if not page_pub:
-  for attr in ('article:published_time','pubdate','publishdate','publish_date','datePublished','PubDate','PublishDate','ArticleDate'):
-   meta=doc.find('meta',attrs={'property':attr}) or doc.find('meta',attrs={'name':attr}) or doc.find('meta',attrs={'itemprop':attr})
-   m=re.search(FULL,meta.get('content','')) if meta else None
-   if m: page_pub=dates('发布日期:'+m[0])[0]; break
- if not page_pub:
-  headtext=doc.get_text(' ',strip=True)
-  pos=headtext.find(title)
-  if pos>=0:
-   near=headtext[pos+len(title):pos+len(title)+180]
-   m=re.search(r'(?:发布(?:日期|时间)|发表时间|时间|日期)\s*[:：]\s*('+FULL+r')',near)
-   if m: page_pub=dates('发布日期:'+m[1])[0]
  if len(text)<80 or not re.search(r'申报|申请|提名|推荐|征集|受理|报名',text): raise ValueError('正文不足')
  # Keep paragraphs intact even when dates span adjacent HTML elements.
  text=re.sub(r'\n(?=\d{1,2}[月日]|\d{1,2}日)', '', text)
  a=smart('标题：'+title+'\n'+text,url)
- pub,end,points=dates(text,page_pub)
+ _,end,points=dates(text,page_pub)
+ pub=page_pub
  # Page metadata is useful only if explicitly labeled publication time.
  if not pub:
   meta=doc.find('meta',property='article:published_time')
@@ -155,7 +201,7 @@ def merge(rows):
    existing['deadline']=next(iter(ds)) if len(ds)==1 else ''
    existing['deadlineCandidates']=sorted(ds)
    ps=sorted({s.get('published') for s in existing['sources'] if s.get('published')})
-   if not existing.get('published') and len(ps)==1: existing['published']=ps[0]
+   if ps: existing['published']=ps[-1]
    existing['dateConflict']=len(ds)>1
    existing['dateUnverified']=any(s.get('dateUnverified') for s in existing['sources'])
    existing['needsReview']=True

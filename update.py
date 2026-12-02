@@ -145,11 +145,11 @@ def crawl():
    title=' '.join(link.stripped_strings) or link.get('title',''); url=urljoin(s['url'],link['href'])
    if len(title)<12 or len(title)>180 or not pattern.search(title) or not validurl(url) or urlsplit(url).netloc!=urlsplit(s['url']).netloc or urlkey(url) in seen: continue
    if Q.rejected(title): continue
-   candidates.append((title,url))
+   candidates.append((title,url,Q.listing_date(link)))
   print('官网扫描',s['org'],'链接数',len(page.find_all('a',href=True)),'候选数',len(candidates))
-  for title,url in list(dict.fromkeys(candidates))[:25]:
+  for title,url,listing_pub in list(dict.fromkeys(candidates))[:25]:
    try:
-    a=Q.extract(fetch(url),title,url,smart_fields)
+    a=Q.extract(fetch(url),title,url,smart_fields,listing_pub)
     if a['published'] and date.fromisoformat(a['published'])<now.date()-timedelta(days=180): continue
     if a['published'] and date.fromisoformat(a['published'])>now.date(): continue
     a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True)
