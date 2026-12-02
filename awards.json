@@ -17,6 +17,245 @@
   ],
   "awards": [
     {
+      "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-11-19",
+      "deadline": "2026-12-18",
+      "url": "https://portal.smu.edu.cn/kyy/info/1002/32536.htm",
+      "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知-科研院",
+      "datePoints": [
+        {
+          "date": "2026-12-08",
+          "type": "申报单位",
+          "evidence": "完成单位网络提交截止时间:2026年12月8日17:00",
+          "inferredYear": false,
+          "extension": false,
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-31",
+          "type": "申报单位",
+          "evidence": "书面材料送交截止时间:2026年12月31日17:00",
+          "inferredYear": false,
+          "extension": false,
+          "time": "17:00"
+        }
+      ],
+      "needsReview": true,
+      "id": "13",
+      "isNew": false,
+      "sources": [
+        {
+          "id": "13",
+          "url": "https://portal.smu.edu.cn/kyy/info/1002/32536.htm",
+          "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
+          "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知-科研院",
+          "org": "待核实",
+          "published": "2026-11-16",
+          "deadline": "2026-12-08",
+          "datePoints": [
+            {
+              "date": "2026-12-08",
+              "type": "申报单位",
+              "evidence": "完成单位网络提交截止时间:2026年12月8日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-31",
+              "type": "申报单位",
+              "evidence": "书面材料送交截止时间:2026年12月31日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            }
+          ],
+          "needsReview": true
+        },
+        {
+          "id": "Af8daca2152",
+          "url": "https://kjc.jnu.edu.cn/2026/1101/c34033a865851/page.htm",
+          "title": "2026年度创新广州科学技术奖申报通知",
+          "originalTitle": "关于组织申报2026年度创新广州科学技术奖的通知",
+          "org": "待核实",
+          "published": "2026-11-02",
+          "deadline": "2026-12-15",
+          "datePoints": [
+            {
+              "date": "2026-12-15",
+              "type": "申报单位",
+              "evidence": "申报者网络提交截止时间:2026年12月15日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-18",
+              "type": "申报单位",
+              "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2027-01-04",
+              "type": "申报单位",
+              "evidence": "书面材料送交截止时间:2027年1月4日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-15",
+              "type": "纸质材料",
+              "evidence": "申报者请于2026年12月15日前完成系统提交,待审查无误后,按要求打印材料并装订成册(申请表和附件材料合订,线装,附件不超75页,不另加封面),于2026年12月31日前将1份纸质申报材料提交至学校科技处,由科技处统一报送",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2026-12-31",
+              "type": "纸质材料",
+              "evidence": "申报者请于2026年12月15日前完成系统提交,待审查无误后,按要求打印材料并装订成册(申请表和附件材料合订,线装,附件不超75页,不另加封面),于2026年12月31日前将1份纸质申报材料提交至学校科技处,由科技处统一报送",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
+        },
+        {
+          "id": "Ab9b3ba5e39",
+          "url": "https://keji.gdpu.edu.cn/info/1036/5127.htm",
+          "title": "2026年度创新广州科学技术奖申报通知",
+          "originalTitle": "关于组织申报2026年度创新广州科学技术奖的通知",
+          "org": "待核实",
+          "published": "2026-11-19",
+          "deadline": "2026-12-08",
+          "datePoints": [
+            {
+              "date": "2026-12-03",
+              "type": "内部截止",
+              "evidence": "校内网络提交截止时间:2026年12月3日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-08",
+              "type": "申报单位",
+              "evidence": "完成单位网络提交截止时间:2026年12月8日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-30",
+              "type": "内部截止",
+              "evidence": "校内书面材料送交截止时间:2026年12月30日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            }
+          ],
+          "needsReview": true
+        },
+        {
+          "id": "Abbef1888fa",
+          "url": "https://kyy.scau.edu.cn/2026/1028/c11669a450061/page.htm",
+          "title": "2026年度创新广州科学技术奖申报通知",
+          "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知",
+          "org": "科学研究院",
+          "published": "2026-10-28",
+          "deadline": "2026-11-10",
+          "datePoints": [
+            {
+              "date": "2026-11-10",
+              "type": "电子材料",
+              "evidence": "请于11月10日前将申报意向表(附件8)发至邮箱kyczlb@scau.edu.cn,将根据邮件信息开通账号",
+              "inferredYear": true,
+              "extension": false
+            },
+            {
+              "date": "2026-12-18",
+              "type": "申报单位",
+              "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2027-01-04",
+              "type": "申报单位",
+              "evidence": "书面材料送交截止时间:2027年1月4日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-25",
+              "type": "纸质材料",
+              "evidence": "(二)请于12月25日前提交纸质盖章版申报材料1份到行政楼408,纸质材料为申请表和附件材料的合订本,线装,附件不超75页,不另加封面",
+              "inferredYear": true,
+              "extension": false
+            }
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "Ad1abb52eb1",
+          "url": "https://www.gdktzx.com/detail/24570.html",
+          "title": "2026年度创新广州科学技术奖申报通知",
+          "originalTitle": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
+          "org": "待核实",
+          "published": "2026-11-09",
+          "deadline": "2026-12-18",
+          "datePoints": [
+            {
+              "date": "2026-12-18",
+              "type": "申报单位",
+              "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2027-01-04",
+              "type": "申报单位",
+              "evidence": "书面材料送交截止时间:2027年1月4日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            }
+          ],
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
+        }
+      ],
+      "groupAliases": [
+        "2026年度创新广州科学技术奖",
+        "2026年度创新广州科学技术奖申报工作的通知-科研院"
+      ],
+      "manualFields": [
+        "deadline"
+      ],
+      "deadlineCandidates": [
+        "2026-11-10",
+        "2026-12-08",
+        "2026-12-15",
+        "2026-12-18"
+      ],
+      "dateConflict": false,
+      "dateUnverified": false,
+      "updated": true,
+      "manual": true,
+      "groupProtected": true
+    },
+    {
       "id": "01",
       "title": "2026年度中国材料研究学会科学技术奖申报通知",
       "org": "中国材料研究学会",
@@ -547,67 +786,6 @@
           "needsReview": true,
           "dateUnverified": true,
           "reviewReason": "部分日期沿用历史记录，未从原文核实"
-        }
-      ]
-    },
-    {
-      "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
-      "org": "待核实",
-      "level": "待核实",
-      "category": "科技奖励",
-      "published": "2026-11-16",
-      "deadline": "2026-12-08",
-      "url": "https://portal.smu.edu.cn/kyy/info/1002/32536.htm",
-      "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知-科研院",
-      "datePoints": [
-        {
-          "date": "2026-12-08",
-          "type": "申报单位",
-          "evidence": "完成单位网络提交截止时间:2026年12月8日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
-        },
-        {
-          "date": "2026-12-31",
-          "type": "申报单位",
-          "evidence": "书面材料送交截止时间:2026年12月31日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
-        }
-      ],
-      "needsReview": true,
-      "id": "13",
-      "isNew": false,
-      "sources": [
-        {
-          "id": "13",
-          "url": "https://portal.smu.edu.cn/kyy/info/1002/32536.htm",
-          "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
-          "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知-科研院",
-          "org": "待核实",
-          "published": "2026-11-16",
-          "deadline": "2026-12-08",
-          "datePoints": [
-            {
-              "date": "2026-12-08",
-              "type": "申报单位",
-              "evidence": "完成单位网络提交截止时间:2026年12月8日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2026-12-31",
-              "type": "申报单位",
-              "evidence": "书面材料送交截止时间:2026年12月31日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            }
-          ],
-          "needsReview": true
         }
       ]
     },
@@ -1152,231 +1330,6 @@
           "needsReview": true
         }
       ]
-    },
-    {
-      "title": "2026年度创新广州科学技术奖申报通知",
-      "org": "科学研究院",
-      "level": "待核实",
-      "category": "科技奖励",
-      "published": "2026-11-19",
-      "deadline": "",
-      "url": "https://kjc.jnu.edu.cn/2026/1101/c34033a865851/page.htm",
-      "originalTitle": "关于组织申报2026年度创新广州科学技术奖的通知",
-      "datePoints": [
-        {
-          "date": "2026-12-15",
-          "type": "申报单位",
-          "evidence": "申报者网络提交截止时间:2026年12月15日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
-        },
-        {
-          "date": "2026-12-18",
-          "type": "申报单位",
-          "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
-        },
-        {
-          "date": "2027-01-04",
-          "type": "申报单位",
-          "evidence": "书面材料送交截止时间:2027年1月4日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
-        },
-        {
-          "date": "2026-12-15",
-          "type": "纸质材料",
-          "evidence": "申报者请于2026年12月15日前完成系统提交,待审查无误后,按要求打印材料并装订成册(申请表和附件材料合订,线装,附件不超75页,不另加封面),于2026年12月31日前将1份纸质申报材料提交至学校科技处,由科技处统一报送",
-          "inferredYear": false,
-          "extension": false
-        },
-        {
-          "date": "2026-12-31",
-          "type": "纸质材料",
-          "evidence": "申报者请于2026年12月15日前完成系统提交,待审查无误后,按要求打印材料并装订成册(申请表和附件材料合订,线装,附件不超75页,不另加封面),于2026年12月31日前将1份纸质申报材料提交至学校科技处,由科技处统一报送",
-          "inferredYear": false,
-          "extension": false
-        }
-      ],
-      "needsReview": true,
-      "id": "Af8daca2152",
-      "isNew": false,
-      "dateUnverified": true,
-      "reviewReason": "部分日期沿用历史记录，未从原文核实",
-      "sources": [
-        {
-          "id": "Af8daca2152",
-          "url": "https://kjc.jnu.edu.cn/2026/1101/c34033a865851/page.htm",
-          "title": "2026年度创新广州科学技术奖申报通知",
-          "originalTitle": "关于组织申报2026年度创新广州科学技术奖的通知",
-          "org": "待核实",
-          "published": "2026-11-02",
-          "deadline": "2026-12-15",
-          "datePoints": [
-            {
-              "date": "2026-12-15",
-              "type": "申报单位",
-              "evidence": "申报者网络提交截止时间:2026年12月15日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2026-12-18",
-              "type": "申报单位",
-              "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2027-01-04",
-              "type": "申报单位",
-              "evidence": "书面材料送交截止时间:2027年1月4日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2026-12-15",
-              "type": "纸质材料",
-              "evidence": "申报者请于2026年12月15日前完成系统提交,待审查无误后,按要求打印材料并装订成册(申请表和附件材料合订,线装,附件不超75页,不另加封面),于2026年12月31日前将1份纸质申报材料提交至学校科技处,由科技处统一报送",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2026-12-31",
-              "type": "纸质材料",
-              "evidence": "申报者请于2026年12月15日前完成系统提交,待审查无误后,按要求打印材料并装订成册(申请表和附件材料合订,线装,附件不超75页,不另加封面),于2026年12月31日前将1份纸质申报材料提交至学校科技处,由科技处统一报送",
-              "inferredYear": false,
-              "extension": false
-            }
-          ],
-          "needsReview": true,
-          "dateUnverified": true,
-          "reviewReason": "部分日期沿用历史记录，未从原文核实"
-        },
-        {
-          "id": "Ab9b3ba5e39",
-          "url": "https://keji.gdpu.edu.cn/info/1036/5127.htm",
-          "title": "2026年度创新广州科学技术奖申报通知",
-          "originalTitle": "关于组织申报2026年度创新广州科学技术奖的通知",
-          "org": "待核实",
-          "published": "2026-11-19",
-          "deadline": "2026-12-08",
-          "datePoints": [
-            {
-              "date": "2026-12-03",
-              "type": "内部截止",
-              "evidence": "校内网络提交截止时间:2026年12月3日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2026-12-08",
-              "type": "申报单位",
-              "evidence": "完成单位网络提交截止时间:2026年12月8日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2026-12-30",
-              "type": "内部截止",
-              "evidence": "校内书面材料送交截止时间:2026年12月30日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            }
-          ],
-          "needsReview": true
-        },
-        {
-          "id": "Abbef1888fa",
-          "url": "https://kyy.scau.edu.cn/2026/1028/c11669a450061/page.htm",
-          "title": "2026年度创新广州科学技术奖申报通知",
-          "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知",
-          "org": "科学研究院",
-          "published": "2026-10-28",
-          "deadline": "2026-11-10",
-          "datePoints": [
-            {
-              "date": "2026-11-10",
-              "type": "电子材料",
-              "evidence": "请于11月10日前将申报意向表(附件8)发至邮箱kyczlb@scau.edu.cn,将根据邮件信息开通账号",
-              "inferredYear": true,
-              "extension": false
-            },
-            {
-              "date": "2026-12-18",
-              "type": "申报单位",
-              "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2027-01-04",
-              "type": "申报单位",
-              "evidence": "书面材料送交截止时间:2027年1月4日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2026-12-25",
-              "type": "纸质材料",
-              "evidence": "(二)请于12月25日前提交纸质盖章版申报材料1份到行政楼408,纸质材料为申请表和附件材料的合订本,线装,附件不超75页,不另加封面",
-              "inferredYear": true,
-              "extension": false
-            }
-          ],
-          "needsReview": false
-        },
-        {
-          "id": "Ad1abb52eb1",
-          "url": "https://www.gdktzx.com/detail/24570.html",
-          "title": "2026年度创新广州科学技术奖申报通知",
-          "originalTitle": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
-          "org": "待核实",
-          "published": "2026-11-09",
-          "deadline": "2026-12-18",
-          "datePoints": [
-            {
-              "date": "2026-12-18",
-              "type": "申报单位",
-              "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            },
-            {
-              "date": "2027-01-04",
-              "type": "申报单位",
-              "evidence": "书面材料送交截止时间:2027年1月4日17:00",
-              "inferredYear": false,
-              "extension": false,
-              "time": "17:00"
-            }
-          ],
-          "needsReview": true,
-          "dateUnverified": true,
-          "reviewReason": "部分日期沿用历史记录，未从原文核实"
-        }
-      ],
-      "updated": true,
-      "deadlineCandidates": [
-        "2026-11-10",
-        "2026-12-08",
-        "2026-12-15",
-        "2026-12-18"
-      ],
-      "dateConflict": true
     },
     {
       "title": "2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 中轻联通知公告 - 中国轻工业联合会",
@@ -2013,7 +1966,7 @@
     }
   ],
   "lastCrawl": "2026-12-02 22:48:34 (UTC+8)",
-  "lastManual": "2026-12-02 23:33:14 (UTC+8)",
+  "lastManual": "2026-12-02 23:34:21 (UTC+8)",
   "nextRun": "2026-12-06 08:17 (UTC+8)",
   "excluded": [
     "https://example.com/awards-test-2027"
