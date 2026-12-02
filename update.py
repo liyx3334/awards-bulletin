@@ -1,4 +1,4 @@
-import json, os, re, hashlib, sys
+import json, os, re, hashlib, sys, copy
 import quality as Q
 from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
@@ -14,7 +14,10 @@ def day(s):
  if not s: return ''
  return date.fromisoformat(s).isoformat()
 def stamp(): return datetime.now(TZ).strftime('%Y-%m-%d %H:%M:%S')+' (UTC+8)'
-def identity(a): return list({urlkey(a['url']),*[urlkey(x['url']) for x in a.get('sources',[]) if x.get('url')]})
+def identity(a): return sorted({urlkey(x['url']) for x in [a]+a.get('sources',[]) if x.get('url')})
+def is_test(a): return bool(re.search(r'系统测试|仅用于测试|仅用于系统测试|并非真实奖项',a.get('title','')+' '+a.get('noticeText','')) or urlsplit(a.get('url','')).hostname=='example.com')
+def hidden(a): return a.get('hidden',False) or is_test(a)
+def blocked(a): return bool(set(identity(a)) & set(data.get('excluded',[]))) or bool(Q.groupkey(a['title']) and Q.groupkey(a['title']) in data.get('excludedGroups',[]))
 def next_run():
  d=anchor
  while datetime(d.year,d.month,d.day,8,17,tzinfo=TZ)<=now: d+=timedelta(days=14)
@@ -89,6 +92,9 @@ def manual(op):
  if op in ('edit','delete') and old is None: raise ValueError('编号不存在')
  if op=='delete':
   excluded.extend(identity(old)); rows.remove(old)
+  keys={Q.groupkey(old['title']),*old.get('groupAliases',[])}-{''}
+  surviving={k for a in rows for k in [Q.groupkey(a['title']),*a.get('groupAliases',[])]}
+  data['excludedGroups']=sorted(set(data.get('excludedGroups',[]))|(keys-surviving))
  else:
   raw={k:os.environ.get('FIELD_'+k.upper(),'').strip() for k in ('title','org','level','category','published','deadline','url')}
   raw={k:('' if v=='清空' and k in ('published','deadline') else v) for k,v in raw.items() if v}
@@ -161,6 +167,7 @@ def admin_manage(op):
  if op=='merge':
   if len(set(ids))<2: raise ValueError('合并至少需要两个不同奖项编号')
   selected=[find(i) for i in dict.fromkeys(ids)]; a=selected[0]; combined=[]; seen=set()
+  if len({hidden(b) for b in selected})>1: raise ValueError('不能合并公开与隐藏奖项，请先统一可见状态')
   for b in selected:
    for source in sources(b):
     if urlkey(source['url']) not in seen: combined.append(source); seen.add(urlkey(source['url']))
@@ -225,6 +232,7 @@ def crawl():
     if a['published'] and date.fromisoformat(a['published'])<now.date()-timedelta(days=180): continue
     if a['published'] and date.fromisoformat(a['published'])>now.date(): continue
     a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True)
+    if blocked(a) or is_test(a): continue
     fresh.append(a); seen.update(identity(a))
    except Exception as e: print('详情失败',url,str(e))
  # Public search interfaces, best effort. No credentials or anti-bot bypass.
@@ -291,6 +299,7 @@ def crawl():
      a=Q.extract(fetch(url),title,url,smart_fields)
      if a['published'] and not now.date()-timedelta(days=lookback)<=date.fromisoformat(a['published'])<=now.date(): continue
      a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True)
+     if blocked(a) or is_test(a): continue
      fresh.append(a); seen.update(identity(a)); stats['added']+=1
     except Exception as e: print('搜索详情跳过',url,str(e))
  for engine,stats in search_report.items(): print('搜索统计',engine,stats,flush=True)
@@ -315,7 +324,7 @@ def clean_history():
   if not a.get('manual'):
    for field,value in historical.get(urlkey(a['url']),{}).items():
     if not a.get(field): a[field]=value; a['dateUnverified']=True
-  if a.get('manual'):
+  if a.get('manual') or hidden(a):
    # Never overwrite explicit manual corrections. Fill missing dates only.
    b=dict(a)
    if a.get('noticeText'):
@@ -340,7 +349,7 @@ def clean_history():
    return None,str(e)
  old=[]
  for a in rows:
-  if a.get('manual') or not a.get('sources'): old.append(a); continue
+  if a.get('manual') or hidden(a) or not a.get('sources'): old.append(a); continue
   for source in a['sources']:
    b=dict(a); b.pop('sources',None); b.update(source); old.append(b)
  data.setdefault('cleanupBackups',[]).append({'time':stamp(),'awards':rows.copy()})
@@ -349,18 +358,82 @@ def clean_history():
  data['reviewQueue']=[dict(item=a,reason=reason) for a,(b,reason) in zip(old,results) if reason and reason!='非申报通知']
  data['lastCleanup']=stamp(); print('历史清洗:',len(old),'保留',len(rows),'待复核',len(data['reviewQueue']))
 
-op=os.environ.get('OP','publish'); event=os.environ.get('GITHUB_EVENT_NAME','')
+op=os.environ.get('OP','publish').strip(); event=os.environ.get('GITHUB_EVENT_NAME','')
 if event=='schedule':
- # Cron runs every Sunday, but only alternating Sundays crawl.
  op='crawl' if (now.date()-anchor).days>=0 and (now.date()-anchor).days%14==0 else 'publish'
+for a in rows:
+ if is_test(a): a['hidden']=True
+before=copy.deepcopy(rows)
+ids=list(dict.fromkeys(x for x in re.split(r'[,，、;；\s]+',os.environ.get('ITEM_ID','').strip()) if x))
+url=os.environ.get('FIELD_URL','').strip()
+print('操作:',op,'编号:',ids,flush=True)
 if op=='crawl': crawl()
 elif op=='clean': clean_history()
 elif op in ('add','edit','delete','smart'): manual(op)
 elif op in ('merge','split','edit_source','delete_source'): admin_manage(op)
+elif op in ('hide','unhide'):
+ if len(ids)!=1: raise ValueError('请填写一个奖项编号')
+ hits=[a for a in rows if a['id']==ids[0]]
+ if len(hits)!=1: raise ValueError('编号不存在或不唯一: '+ids[0])
+ if op=='unhide' and is_test(hits[0]): raise ValueError('系统测试条目禁止公开展示')
+ hits[0]['hidden']=op=='hide'; hits[0]['manual']=True; data['lastManual']=stamp()
 elif op!='publish': raise ValueError('未知操作')
-before_merge=len(rows)
-data['awards']=Q.merge(rows)
-print('合并后独立申报机会:',len(data['awards']),'合并条目:',before_merge-len(data['awards']))
-data['nextRun']=next_run(); data['repository']=os.environ.get('GITHUB_REPOSITORY',data.get('repository',''))
-p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-Path('awards.js').write_text('window.AWARDS_DATA = '+json.dumps({k:v for k,v in data.items() if k not in ('excluded','cleanupBackups','reviewQueue')},ensure_ascii=False,indent=2)+';\n')
+# Manual actions and publish never run automatic grouping a second time.
+if op in ('crawl','clean'):
+ private=[a for a in rows if hidden(a)]
+ rows[:]=Q.merge([a for a in rows if not hidden(a)])+private
+elif op in ('add','smart'):
+ # Group new public additions only; preserve existing IDs for admin operations.
+ new=[a for a in rows if a['id'] not in {b['id'] for b in before}]
+ for a in new:
+  if is_test(a): a['hidden']=True
+  elif not a.get('hidden'):
+   matches=[b for b in before if not hidden(b) and Q.groupkey(a['title']) and Q.groupkey(a['title']) in {Q.groupkey(b['title']),*b.get('groupAliases',[])}]
+   if len(matches)==1:
+    target=next(b for b in rows if b['id']==matches[0]['id']); target.setdefault('sources',[Q.snapshot(target)])
+    target['sources'].extend(x for x in a.get('sources',[Q.snapshot(a)]) if x['url'] not in {y['url'] for y in target['sources']}); target['updated']=True; rows.remove(a)
+for a in rows:
+ if is_test(a): a['hidden']=True
+byid={a['id']:a for a in rows}
+if len(byid)!=len(rows): raise ValueError('数据库存在重复编号，停止发布')
+oldby={a['id']:a for a in before}
+def require(ok,msg):
+ if not ok: raise RuntimeError('操作校验失败: '+msg)
+if op=='merge':
+ require(ids[0] in byid and all(i not in byid for i in ids[1:]),'合并后的编号不正确')
+ require(set().union(*(set(identity(oldby[i])) for i in ids)) <= set(identity(byid[ids[0]])),'来源丢失')
+ require(len(rows)==len(before)-len(ids)+1,'合并数量不正确')
+elif op=='delete':
+ require(ids and ids[0] not in byid,'删除条目仍存在')
+ target=oldby.get(ids[0]) or next((a for a in before if ids[0] in [x.get('id') for x in a.get('sources',[])]),None)
+ require(target is not None and target['id'] not in byid,'删除目标仍存在')
+ require(set(identity(target))<=set(excluded),'未排除全部来源')
+elif op=='split':
+ require(len(rows)==len(before)+1 and urlkey(url) not in identity(byid[ids[0]]),'拆分未成功')
+ require(any(urlkey(url) in identity(a) for a in rows if a['id'] not in oldby),'拆分来源丢失')
+elif op=='delete_source':
+ require(urlkey(url) not in identity(byid[ids[0]]) and urlkey(url) in excluded,'来源删除未成功')
+elif op in ('edit','edit_source','merge'):
+ pass
+if op in ('edit','edit_source','merge'):
+ target=byid.get(ids[0]) or next((a for a in rows if ids[0] in [x.get('id') for x in a.get('sources',[])]),None)
+ require(target is not None,'修改目标丢失')
+ if op=='edit_source': target=next(x for x in target['sources'] if urlkey(x['url'])==urlkey(url))
+ for field in ('title','org','level','category','published','deadline'):
+  value=os.environ.get('FIELD_'+field.upper(),'').strip()
+  if value: require(target.get(field)==('' if value=='清空' and field in ('published','deadline') else value),field+' 未保存')
+if op in ('hide','unhide'): require(hidden(byid[ids[0]])==(op=='hide'),'可见状态错误')
+data['awards']=rows; data['excluded']=sorted(set(data.get('excluded',[]))); data['nextRun']=next_run(); data['repository']=os.environ.get('GITHUB_REPOSITORY',data.get('repository',''))
+data['dataVersion']=os.environ.get('GITHUB_RUN_ID','local')+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','1')+'-'+hashlib.sha256(json.dumps(rows,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:12]
+public={k:data[k] for k in ('siteName','org','updateCycle','notice','categories','portals','lastCrawl','lastManual','lastCleanup','nextRun','repository','dataVersion') if k in data}
+public['awards']=[a for a in rows if not hidden(a)]
+require(not any(hidden(a) for a in public['awards']),'隐藏记录进入公开数据')
+# Also reject test records nested in a source of a public award.
+for a in public['awards']:
+ if a.get('sources'): a_copy=copy.deepcopy(a); a_copy['sources']=[x for x in a['sources'] if not hidden(x)]; public['awards'][public['awards'].index(a)]=a_copy
+serialized=json.dumps(public,ensure_ascii=False,indent=2)
+p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+Path('awards.js').write_text('window.AWARDS_DATA = '+serialized+';\n',encoding='utf-8')
+require(json.loads(p.read_text(encoding='utf-8'))['awards']==rows,'数据库写入验证失败')
+require(json.loads(Path('awards.js').read_text(encoding='utf-8').removeprefix('window.AWARDS_DATA = ').strip().removesuffix(';'))==public,'展示数据写入验证失败')
+print('操作校验通过:',op,'操作前:',len(before),'操作后:',len(rows),'公开:',len(public['awards']),'隐藏:',len(rows)-len(public['awards']),'版本:',data['dataVersion'],flush=True)
