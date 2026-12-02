@@ -84,7 +84,7 @@ window.AWARDS_DATA = {
       "org": "中国轻工业联合会",
       "level": "社会力量",
       "category": "协会奖项",
-      "published": "2026-03-27",
+      "published": "2026-04-19",
       "deadline": "",
       "isNew": false,
       "url": "http://www.cnlic.org.cn/zhongqingliangonggao/202603/t20260331_66476.html",
@@ -95,6 +95,12 @@ window.AWARDS_DATA = {
       "updated": true,
       "dateConflict": true,
       "dateUnverified": true,
+      "deadlineCandidates": [
+        "2026-04-30",
+        "2026-06-17",
+        "2026-06-20",
+        "2026-06-26"
+      ],
       "sources": [
         {
           "id": "03",
@@ -134,7 +140,9 @@ window.AWARDS_DATA = {
               "time": "12:00"
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         },
         {
           "id": "A3c9447a5f2",
@@ -142,7 +150,7 @@ window.AWARDS_DATA = {
           "title": "2026年度中国轻工业联合会科学技术奖励申报通知",
           "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知",
           "org": "中国轻工业联合会",
-          "published": "",
+          "published": "2026-03-31",
           "deadline": "2026-04-30",
           "datePoints": [
             {
@@ -168,7 +176,7 @@ window.AWARDS_DATA = {
               "time": "12:00"
             }
           ],
-          "needsReview": true
+          "needsReview": false
         },
         {
           "id": "Adbec70cdcf",
@@ -237,12 +245,6 @@ window.AWARDS_DATA = {
           ],
           "needsReview": true
         }
-      ],
-      "deadlineCandidates": [
-        "2026-04-30",
-        "2026-06-17",
-        "2026-06-20",
-        "2026-06-26"
       ]
     },
     {
@@ -250,8 +252,8 @@ window.AWARDS_DATA = {
       "org": "中国商业联合会",
       "level": "社会力量",
       "category": "协会奖项",
-      "published": "2026-04-27",
-      "deadline": "2026-06-10",
+      "published": "2026-05-09",
+      "deadline": "2026-07-10",
       "url": "https://kfy.hzau.edu.cn/info/1061/9392.htm",
       "originalTitle": "关于申报2026年度“中国商业联合会科学技术奖”的通知",
       "datePoints": [],
@@ -265,7 +267,7 @@ window.AWARDS_DATA = {
           "title": "2026年度“中国商业联合会科学技术奖”的通知",
           "originalTitle": "关于申报2026年度“中国商业联合会科学技术奖”的通知",
           "org": "中国商业联合会",
-          "published": "",
+          "published": "2026-05-09",
           "deadline": "",
           "datePoints": [],
           "needsReview": true
@@ -277,7 +279,7 @@ window.AWARDS_DATA = {
           "originalTitle": "关于申报2026年度 “中国商业联合会科学技术奖”的通知",
           "org": "中国商业联合会",
           "published": "2026-04-27",
-          "deadline": "2026-06-10",
+          "deadline": "2026-07-10",
           "datePoints": [
             {
               "date": "2026-07-10",
@@ -285,23 +287,11 @@ window.AWARDS_DATA = {
               "evidence": "系统申报截止时间:2026年7月10日",
               "inferredYear": false,
               "extension": false
-            },
-            {
-              "date": "2026-06-10",
-              "type": "纸质材料",
-              "evidence": "拟申报老师请于6月10日前将汇总表电子版发科技处邮箱,并于7月8日前将申报材料纸质版报送至科技处自科管理科,相关材料电子版按照命名格式要求发科技处邮箱",
-              "inferredYear": true,
-              "extension": false
-            },
-            {
-              "date": "2026-07-08",
-              "type": "纸质材料",
-              "evidence": "拟申报老师请于6月10日前将汇总表电子版发科技处邮箱,并于7月8日前将申报材料纸质版报送至科技处自科管理科,相关材料电子版按照命名格式要求发科技处邮箱",
-              "inferredYear": true,
-              "extension": false
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         },
         {
           "id": "Ad21311ccbe",
@@ -328,10 +318,10 @@ window.AWARDS_DATA = {
       ],
       "updated": true,
       "deadlineCandidates": [
-        "2026-06-10"
+        "2026-07-10"
       ],
       "dateConflict": false,
-      "dateUnverified": false
+      "dateUnverified": true
     },
     {
       "id": "07",
@@ -340,7 +330,7 @@ window.AWARDS_DATA = {
       "level": "市级",
       "category": "协会奖项",
       "published": "2026-05-09",
-      "deadline": "2026-10-10",
+      "deadline": "",
       "isNew": false,
       "url": "http://www.fsht.org.cn/",
       "datePoints": [],
@@ -361,8 +351,68 @@ window.AWARDS_DATA = {
           "needsReview": true,
           "dateUnverified": true,
           "reviewReason": "原文未能重新核实，保留历史记录日期"
+        },
+        {
+          "id": "A780fd56d96",
+          "url": "https://www.gdktzx.com/detail/22658.html",
+          "title": "第七届佛山高新技术进步奖申报通知",
+          "originalTitle": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
+          "org": "待核实",
+          "published": "",
+          "deadline": "2025-07-31",
+          "datePoints": [
+            {
+              "date": "2026-07-31",
+              "type": "申报单位",
+              "evidence": "(一)接收报名时间:2026年5月11日-7月31日",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2026-10-10",
+              "type": "申报单位",
+              "evidence": "(二)材料受理时间:2026年8月1日-10月10日",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2026-07-31",
+              "type": "申报单位",
+              "evidence": "3.推荐候选人在行业长期从事技术或技术管理,有在佛山企事业单位工作10年及以上经验(计算时间截止至2026年7月31日)",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2025-07-31",
+              "type": "申报单位",
+              "evidence": "4.高新技术进步奖(一、二、三等奖)要求成果已整体应用1年及以上(即2025年7月31日前已应用)并需按照管理办法有关要求提供应用情况和效果(效益)佐证材料",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2025-07-31",
+              "type": "申报单位",
+              "evidence": "涉及有行政许可审批要求的,必须提交相应的行业许可批准证明材料(如新药、医疗器械、植物新品种、农药、化肥、兽药、食品、通信设备、电力设备、压力容器、“三废”排放、动物实验等),且获得批准时间达到1年及以上,即2025年7月31日前已获得批准",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2025-07-31",
+              "type": "申报单位",
+              "evidence": "土木建筑工程整体工程类项目要提交2025年7月31日前的整体工程竣工验收报告",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": true
         }
-      ]
+      ],
+      "updated": true,
+      "deadlineCandidates": [
+        "2025-07-31",
+        "2026-10-10"
+      ],
+      "dateConflict": true
     },
     {
       "title": "2026年度广东省防腐蚀协会科学技术奖申报材料提交时间延期的通知 广东省防腐蚀协会",
@@ -382,9 +432,11 @@ window.AWARDS_DATA = {
           "extension": true
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "09",
       "isNew": false,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "09",
@@ -403,7 +455,9 @@ window.AWARDS_DATA = {
               "extension": true
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -632,6 +686,8 @@ window.AWARDS_DATA = {
       "needsReview": true,
       "id": "Abf3a0e2dd1",
       "isNew": false,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Abf3a0e2dd1",
@@ -642,7 +698,9 @@ window.AWARDS_DATA = {
           "published": "2026-03-12",
           "deadline": "",
           "datePoints": [],
-          "needsReview": true
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -770,9 +828,11 @@ window.AWARDS_DATA = {
           "time": "17:00"
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "A9a8e25e8e9",
       "isNew": false,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "A9a8e25e8e9",
@@ -800,7 +860,9 @@ window.AWARDS_DATA = {
               "time": "17:00"
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -928,9 +990,11 @@ window.AWARDS_DATA = {
           "time": "12:00"
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "Af77dc984f3",
       "isNew": false,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Af77dc984f3",
@@ -971,7 +1035,9 @@ window.AWARDS_DATA = {
               "time": "12:00"
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -991,13 +1057,32 @@ window.AWARDS_DATA = {
           "evidence": "(十二)技术发明奖、科技进步奖、科技成果推广奖要求成果已整体应用2年以上(即2024年8月31日前(该具体时间以省奖正式通知为准)已应用),并需按照提名工作手册中有关要求提供应用情况和效果(效益)佐证材料",
           "inferredYear": false,
           "extension": false
+        },
+        {
+          "date": "2026-07-31",
+          "type": "内部截止",
+          "evidence": "(一)请各学院高度重视,认真做好省奖摸底及申报动员工作,于7月31日前统一发送《申报信息登记表》(附件7)至成果办邮箱,将根据登记表建立2026年省奖申报微信群",
+          "inferredYear": true,
+          "extension": false
+        },
+        {
+          "date": "2026-08-30",
+          "type": "申报单位",
+          "evidence": "(二)有意向申报团队暂参照《2025年度广东省科学技术奖提名工作手册》(附件4)要求填写提名书,于8月30日前形成初稿,申报科技进步奖的项目团队应在8月底前完成科技成果鉴定(评价)工作(科技成果评价需委托第三方机构或行业学会/协会开展)",
+          "inferredYear": true,
+          "extension": false
+        },
+        {
+          "date": "2026-09-15",
+          "type": "内部截止",
+          "evidence": "(三)鼓励各学院及团队在省奖申报期间邀请相关领域专家进行申报及撰写指导,指导工作应在9月15日前完成",
+          "inferredYear": true,
+          "extension": false
         }
       ],
-      "needsReview": true,
+      "needsReview": false,
       "id": "Aefc23fedca",
       "isNew": false,
-      "dateUnverified": true,
-      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Aefc23fedca",
@@ -1014,11 +1099,30 @@ window.AWARDS_DATA = {
               "evidence": "(十二)技术发明奖、科技进步奖、科技成果推广奖要求成果已整体应用2年以上(即2024年8月31日前(该具体时间以省奖正式通知为准)已应用),并需按照提名工作手册中有关要求提供应用情况和效果(效益)佐证材料",
               "inferredYear": false,
               "extension": false
+            },
+            {
+              "date": "2026-07-31",
+              "type": "内部截止",
+              "evidence": "(一)请各学院高度重视,认真做好省奖摸底及申报动员工作,于7月31日前统一发送《申报信息登记表》(附件7)至成果办邮箱,将根据登记表建立2026年省奖申报微信群",
+              "inferredYear": true,
+              "extension": false
+            },
+            {
+              "date": "2026-08-30",
+              "type": "申报单位",
+              "evidence": "(二)有意向申报团队暂参照《2025年度广东省科学技术奖提名工作手册》(附件4)要求填写提名书,于8月30日前形成初稿,申报科技进步奖的项目团队应在8月底前完成科技成果鉴定(评价)工作(科技成果评价需委托第三方机构或行业学会/协会开展)",
+              "inferredYear": true,
+              "extension": false
+            },
+            {
+              "date": "2026-09-15",
+              "type": "内部截止",
+              "evidence": "(三)鼓励各学院及团队在省奖申报期间邀请相关领域专家进行申报及撰写指导,指导工作应在9月15日前完成",
+              "inferredYear": true,
+              "extension": false
             }
           ],
-          "needsReview": true,
-          "dateUnverified": true,
-          "reviewReason": "部分日期沿用历史记录，未从原文核实"
+          "needsReview": false
         }
       ]
     },
@@ -1054,7 +1158,7 @@ window.AWARDS_DATA = {
       "org": "科学研究院",
       "level": "待核实",
       "category": "科技奖励",
-      "published": "2026-11-02",
+      "published": "2026-11-19",
       "deadline": "",
       "url": "https://kjc.jnu.edu.cn/2026/1101/c34033a865851/page.htm",
       "originalTitle": "关于组织申报2026年度创新广州科学技术奖的通知",
@@ -1198,9 +1302,16 @@ window.AWARDS_DATA = {
           "title": "2026年度创新广州科学技术奖申报通知",
           "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知",
           "org": "科学研究院",
-          "published": "",
-          "deadline": "2026-12-18",
+          "published": "2026-10-28",
+          "deadline": "2026-11-10",
           "datePoints": [
+            {
+              "date": "2026-11-10",
+              "type": "电子材料",
+              "evidence": "请于11月10日前将申报意向表(附件8)发至邮箱kyczlb@scau.edu.cn,将根据邮件信息开通账号",
+              "inferredYear": true,
+              "extension": false
+            },
             {
               "date": "2026-12-18",
               "type": "申报单位",
@@ -1216,56 +1327,21 @@ window.AWARDS_DATA = {
               "inferredYear": false,
               "extension": false,
               "time": "17:00"
+            },
+            {
+              "date": "2026-12-25",
+              "type": "纸质材料",
+              "evidence": "(二)请于12月25日前提交纸质盖章版申报材料1份到行政楼408,纸质材料为申请表和附件材料的合订本,线装,附件不超75页,不另加封面",
+              "inferredYear": true,
+              "extension": false
             }
           ],
-          "needsReview": true
-        }
-      ],
-      "updated": true,
-      "deadlineCandidates": [
-        "2026-12-08",
-        "2026-12-15",
-        "2026-12-18"
-      ],
-      "dateConflict": true
-    },
-    {
-      "title": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
-      "org": "待核实",
-      "level": "待核实",
-      "category": "科技奖励",
-      "published": "2026-11-09",
-      "deadline": "2026-12-18",
-      "url": "https://www.gdktzx.com/detail/24570.html",
-      "originalTitle": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
-      "datePoints": [
-        {
-          "date": "2026-12-18",
-          "type": "申报单位",
-          "evidence": "完成单位网络提交截止时间:2026年12月18日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
+          "needsReview": false
         },
-        {
-          "date": "2027-01-04",
-          "type": "申报单位",
-          "evidence": "书面材料送交截止时间:2027年1月4日17:00",
-          "inferredYear": false,
-          "extension": false,
-          "time": "17:00"
-        }
-      ],
-      "needsReview": true,
-      "id": "Ad1abb52eb1",
-      "isNew": false,
-      "dateUnverified": true,
-      "reviewReason": "部分日期沿用历史记录，未从原文核实",
-      "sources": [
         {
           "id": "Ad1abb52eb1",
           "url": "https://www.gdktzx.com/detail/24570.html",
-          "title": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
+          "title": "2026年度创新广州科学技术奖申报通知",
           "originalTitle": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
           "org": "待核实",
           "published": "2026-11-09",
@@ -1292,7 +1368,15 @@ window.AWARDS_DATA = {
           "dateUnverified": true,
           "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
-      ]
+      ],
+      "updated": true,
+      "deadlineCandidates": [
+        "2026-11-10",
+        "2026-12-08",
+        "2026-12-15",
+        "2026-12-18"
+      ],
+      "dateConflict": true
     },
     {
       "title": "【系统测试】关于开展2027年度材料技术创新奖申报通知",
@@ -1372,9 +1456,11 @@ window.AWARDS_DATA = {
           "time": "12:00"
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "Aba8d46cd73",
       "isNew": true,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Aba8d46cd73",
@@ -1415,7 +1501,9 @@ window.AWARDS_DATA = {
               "time": "12:00"
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -1459,9 +1547,11 @@ window.AWARDS_DATA = {
           "time": "12:00"
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "Ac82f776830",
       "isNew": true,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Ac82f776830",
@@ -1502,15 +1592,17 @@ window.AWARDS_DATA = {
               "time": "12:00"
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
     {
       "title": "2026年度广东省科学技术奖申报要点提示",
-      "org": "深圳市计算机学会",
-      "level": "社会力量",
-      "category": "协会奖项",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
       "published": "",
       "deadline": "2025-01-06",
       "url": "https://www.szccf.org.cn/?p=8088",
@@ -1554,7 +1646,7 @@ window.AWARDS_DATA = {
           "url": "https://www.szccf.org.cn/?p=8088",
           "title": "2026年度广东省科学技术奖申报要点提示",
           "originalTitle": "2026年度广东省科学技术奖申报要点提示",
-          "org": "深圳市计算机学会",
+          "org": "待核实",
           "published": "",
           "deadline": "2025-01-06",
           "datePoints": [
@@ -1619,119 +1711,6 @@ window.AWARDS_DATA = {
       ]
     },
     {
-      "title": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
-      "org": "待核实",
-      "level": "待核实",
-      "category": "科技奖励",
-      "published": "",
-      "deadline": "2025-07-31",
-      "url": "https://www.gdktzx.com/detail/22658.html",
-      "originalTitle": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
-      "datePoints": [
-        {
-          "date": "2026-07-31",
-          "type": "申报单位",
-          "evidence": "(一)接收报名时间:2026年5月11日-7月31日",
-          "inferredYear": false,
-          "extension": false
-        },
-        {
-          "date": "2026-10-10",
-          "type": "申报单位",
-          "evidence": "(二)材料受理时间:2026年8月1日-10月10日",
-          "inferredYear": false,
-          "extension": false
-        },
-        {
-          "date": "2026-07-31",
-          "type": "申报单位",
-          "evidence": "3.推荐候选人在行业长期从事技术或技术管理,有在佛山企事业单位工作10年及以上经验(计算时间截止至2026年7月31日)",
-          "inferredYear": false,
-          "extension": false
-        },
-        {
-          "date": "2025-07-31",
-          "type": "申报单位",
-          "evidence": "4.高新技术进步奖(一、二、三等奖)要求成果已整体应用1年及以上(即2025年7月31日前已应用)并需按照管理办法有关要求提供应用情况和效果(效益)佐证材料",
-          "inferredYear": false,
-          "extension": false
-        },
-        {
-          "date": "2025-07-31",
-          "type": "申报单位",
-          "evidence": "涉及有行政许可审批要求的,必须提交相应的行业许可批准证明材料(如新药、医疗器械、植物新品种、农药、化肥、兽药、食品、通信设备、电力设备、压力容器、“三废”排放、动物实验等),且获得批准时间达到1年及以上,即2025年7月31日前已获得批准",
-          "inferredYear": false,
-          "extension": false
-        },
-        {
-          "date": "2025-07-31",
-          "type": "申报单位",
-          "evidence": "土木建筑工程整体工程类项目要提交2025年7月31日前的整体工程竣工验收报告",
-          "inferredYear": false,
-          "extension": false
-        }
-      ],
-      "needsReview": true,
-      "id": "A780fd56d96",
-      "isNew": true,
-      "sources": [
-        {
-          "id": "A780fd56d96",
-          "url": "https://www.gdktzx.com/detail/22658.html",
-          "title": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
-          "originalTitle": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
-          "org": "待核实",
-          "published": "",
-          "deadline": "2025-07-31",
-          "datePoints": [
-            {
-              "date": "2026-07-31",
-              "type": "申报单位",
-              "evidence": "(一)接收报名时间:2026年5月11日-7月31日",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2026-10-10",
-              "type": "申报单位",
-              "evidence": "(二)材料受理时间:2026年8月1日-10月10日",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2026-07-31",
-              "type": "申报单位",
-              "evidence": "3.推荐候选人在行业长期从事技术或技术管理,有在佛山企事业单位工作10年及以上经验(计算时间截止至2026年7月31日)",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2025-07-31",
-              "type": "申报单位",
-              "evidence": "4.高新技术进步奖(一、二、三等奖)要求成果已整体应用1年及以上(即2025年7月31日前已应用)并需按照管理办法有关要求提供应用情况和效果(效益)佐证材料",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2025-07-31",
-              "type": "申报单位",
-              "evidence": "涉及有行政许可审批要求的,必须提交相应的行业许可批准证明材料(如新药、医疗器械、植物新品种、农药、化肥、兽药、食品、通信设备、电力设备、压力容器、“三废”排放、动物实验等),且获得批准时间达到1年及以上,即2025年7月31日前已获得批准",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2025-07-31",
-              "type": "申报单位",
-              "evidence": "土木建筑工程整体工程类项目要提交2025年7月31日前的整体工程竣工验收报告",
-              "inferredYear": false,
-              "extension": false
-            }
-          ],
-          "needsReview": true
-        }
-      ]
-    },
-    {
       "title": "2027年度粤澳科技创新联合资助专题申报时间、条件要求、扶持奖励",
       "org": "待核实",
       "level": "待核实",
@@ -1781,7 +1760,7 @@ window.AWARDS_DATA = {
       "org": "科技发展研究院",
       "level": "待核实",
       "category": "科技奖励",
-      "published": "",
+      "published": "2026-01-04",
       "deadline": "2023-12-31",
       "url": "https://kjc.usst.edu.cn/_t17/2026/0104/c809a67152/page.htm",
       "originalTitle": "关于组织开展2026年度“机械工业科学技术奖” 提名工作的通知",
@@ -1811,7 +1790,7 @@ window.AWARDS_DATA = {
           "title": "2026年度“机械工业科学技术奖” 提名通知",
           "originalTitle": "关于组织开展2026年度“机械工业科学技术奖” 提名工作的通知",
           "org": "科技发展研究院",
-          "published": "",
+          "published": "2026-01-04",
           "deadline": "2023-12-31",
           "datePoints": [
             {
@@ -1829,7 +1808,7 @@ window.AWARDS_DATA = {
               "extension": false
             }
           ],
-          "needsReview": true
+          "needsReview": false
         },
         {
           "id": "A60874258f9",
@@ -1891,9 +1870,11 @@ window.AWARDS_DATA = {
           "extension": false
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "Ada7bca34b0",
       "isNew": true,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Ada7bca34b0",
@@ -1920,7 +1901,9 @@ window.AWARDS_DATA = {
               "extension": false
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -1949,9 +1932,11 @@ window.AWARDS_DATA = {
           "extension": false
         }
       ],
-      "needsReview": false,
+      "needsReview": true,
       "id": "Aa7f084f976",
       "isNew": true,
+      "dateUnverified": true,
+      "reviewReason": "部分日期沿用历史记录，未从原文核实",
       "sources": [
         {
           "id": "Aa7f084f976",
@@ -1977,7 +1962,9 @@ window.AWARDS_DATA = {
               "extension": false
             }
           ],
-          "needsReview": false
+          "needsReview": true,
+          "dateUnverified": true,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
@@ -1986,8 +1973,8 @@ window.AWARDS_DATA = {
       "org": "中国商业联合会",
       "level": "社会力量",
       "category": "协会奖项",
-      "published": "",
-      "deadline": "2026-07-01",
+      "published": "2026-04-15",
+      "deadline": "",
       "url": "https://kyc.jnmc.edu.cn/2026/0207/c1654a178443/page.htm",
       "originalTitle": "关于开展2026年度中国商业联合会科学技术奖申报工作的通知",
       "datePoints": [
@@ -2034,17 +2021,33 @@ window.AWARDS_DATA = {
           "title": "2026年度“中国商业联合会科学技术奖”申报通知",
           "originalTitle": "关于开展2026年度“中国商业联合会科学技术奖”申报工作的通知",
           "org": "中国商业联合会",
-          "published": "",
-          "deadline": "",
-          "datePoints": [],
-          "needsReview": true
+          "published": "2026-04-15",
+          "deadline": "2026-07-25",
+          "datePoints": [
+            {
+              "date": "2026-07-25",
+              "type": "申报单位",
+              "evidence": "请于7月25日前报送至滨江校区行政楼A306办公室,由科学研究院统一报送",
+              "inferredYear": true,
+              "extension": false
+            },
+            {
+              "date": "2026-07-25",
+              "type": "电子材料",
+              "evidence": "请于7月25日前发送至邮箱:kjccgk@njau.edu.cn,由科学研究院统一发送",
+              "inferredYear": true,
+              "extension": false
+            }
+          ],
+          "needsReview": false
         }
       ],
       "updated": true,
       "deadlineCandidates": [
-        "2026-07-01"
+        "2026-07-01",
+        "2026-07-25"
       ],
-      "dateConflict": false
+      "dateConflict": true
     }
   ],
   "lastCrawl": "2026-12-02 22:48:34 (UTC+8)",
@@ -2096,5 +2099,5 @@ window.AWARDS_DATA = {
       }
     }
   },
-  "lastCleanup": "2026-12-02 23:02:56 (UTC+8)"
+  "lastCleanup": "2026-12-02 23:13:25 (UTC+8)"
 };
