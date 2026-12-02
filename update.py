@@ -19,40 +19,68 @@ def next_run():
  while datetime(d.year,d.month,d.day,8,17,tzinfo=TZ)<=now: d+=timedelta(days=14)
  return d.isoformat()+' 08:17 (UTC+8)'
 def smart_fields(text, url):
+ import unicodedata
+ text=unicodedata.normalize('NFKC',text).replace('\u200b','').replace('\ufeff','')
  lines=[re.sub(r'\s+',' ',x).strip() for x in text.splitlines() if x.strip()]
- if not lines: raise ValueError('请粘贴通知全文')
- title=next((re.sub(r'^(?:标题|通知标题)\s*[:：]\s*','',x) for x in lines if re.search(r'^(?:标题|通知标题)\s*[:：]|关于.{2,150}(?:通知|公告|申报|提名|推荐)|^.{3,100}(?:申报通知|提名通知|申报公告)$',x) and len(x)<200), '')
- if not title: raise ValueError('无法识别标题，请在全文第一行加“标题：实际标题”')
+ if not lines: raise ValueError('通知全文为空，请确认 notice_text 已填写')
+ flat=' '.join(lines)
+ # Search within a pasted paragraph, not only complete short lines.
+ label=r'(?:标题|通知标题)\s*:\s*'
+ boundary=r'(?=\s*(?:各有关|各相关|各会员|各单位|各省|各市|各地|各位|尊敬的|为贯彻|为推动|为做好|根据|主办单位\s*:|发布(?:日期|时间)\s*:|申报范围\s*:|申报对象\s*:|一[、.]|正文\s*:|$))'
+ m=re.search(r'(?m)^\s*'+label+r'([^\n]{3,180})$',text) if '\n' in text else None
+ if not m: m=re.search(label+r'(.{3,180}?)(?:'+boundary+r'|\n)',text,re.M)
+ title=m[1].strip() if m else ''
+ if not title:
+  m=re.search(r'(关于[^。；!?\n]{3,170}?(?:的通知|的公告|申报通知|提名通知|推荐通知|征集通知|申报指南|申报公告))',flat)
+  if m: title=m[1].strip()
+ if not title:
+  m=re.search(r'([^。；!?\n]{3,120}?(?:申报通知|提名通知|推荐通知|征集通知|申报公告|申报指南))',flat)
+  if m: title=m[1].strip()
+ if not title:
+  title=next((x for x in lines if 5<=len(x)<=180 and re.search('奖|成果评价|成果鉴定|职称|工程师',x) and not re.search(r'^各|^为|^根据|^主办|^发布',x)), '')
+ if title and re.search(r'系统测试|仅用于测试',flat) and not re.search(r'系统测试',title): title='【系统测试】'+title
+ if not title: title='待核实标题 - '+hashlib.sha256((url+flat).encode()).hexdigest()[:10]
  org='待核实'; level='待核实'
- for x in lines:
-  m=re.match(r'(?:主办单位|主办组织|发布单位|发文单位|发文机构|主办方)\s*[:：]\s*(.+)',x)
-  if m: org=m[1]; break
+ suffix=r'(?:联合会|促进会|基金会|学会|协会|委员会|科技厅|科学技术厅|科技局|科学技术局|人民政府|研究院|办公室|中心)'
+ m=re.search(r'(?:主办单位|主办组织|发布单位|发文单位|发文机构|主办方|组织单位)\s*:\s*([^。；:]{2,100}?'+suffix+r')',flat)
+ if m: org=m[1].strip()
  for source in json.loads(Path('sources.json').read_text()):
   if source['org'] in title or (org!='待核实' and source['org'] in org):
    if org=='待核实': org=source['org']
    level=source['level']; break
  if org=='待核实':
   for x in reversed(lines[-15:]):
-   if len(x)<60 and re.fullmatch(r'[\u4e00-\u9fff、（）()]+(?:学会|协会|联合会|科技厅|科技局|委员会|促进会|基金会|人民政府)',x): org=x; break
- for x in lines:
-  m=re.match(r'(?:奖励级别|奖项级别|级别)\s*[:：]\s*(国家级|省部级|省级|市级|区县级|社会力量|行业)',x)
-  if m: level=m[1]; break
+   if len(x)<60 and re.fullmatch(r'[\u4e00-\u9fff、()·]+'+suffix,x): org=x; break
+ if org=='待核实':
+  m=re.search(r'([\u4e00-\u9fff()]{2,40}'+suffix+r')\s*(?=20\d{2}\s*年)',flat)
+  if m: org=m[1]
+ if org=='待核实':
+  m=re.search(r'((?:中国|中华|广东省|广州市|佛山市|深圳市)[\u4e00-\u9fff]{2,30}?'+suffix+r')',title)
+  if m: org=m[1]
+ m=re.search(r'(?:奖励级别|奖项级别|级别)\s*:\s*(国家级|省部级|省级|市级|区县级|社会力量|行业)',flat)
+ if m: level=m[1]
  if level=='待核实':
   if re.search('省科技厅|省科学技术厅',org): level='省级'
   elif re.search('市科技局|市科学技术局',org): level='市级'
   elif re.search('学会|协会|联合会|促进会|基金会',org): level='社会力量'
  category='成果鉴定' if re.search('成果鉴定|成果评价',title) else '人才资质' if re.search('人才|职称|创新人物|工程师',title) else '协会奖项' if re.search('学会|协会|联合会|促进会|基金会',org+title) else '科技奖励'
  rx=r'(20\d{2})\s*[年./-]\s*(\d{1,2})\s*[月./-]\s*(\d{1,2})\s*日?'
- def collect(pattern):
+ def collect(pattern, target=flat):
   out=set()
-  for m in re.finditer(pattern,text):
+  for m in re.finditer(pattern,target):
    try: out.add(date(*map(int,m.groups())).isoformat())
    except ValueError: pass
-  return next(iter(out)) if len(out)==1 else ''
- pub=collect(r'(?:发布日期|发布时间|发表时间|发布于)\s*[:：]?\s*'+rx)
- end=collect(r'(?:申报截止(?:时间|日期)?|截止(?:时间|日期)?|延期至|延长至|最迟于|截至)\s*(?:为|至)?\s*[:：]?\s*'+rx)
- if not end:
-  end=collect(rx+r'\s*(?:前提交|前报送|前完成申报|前完成|截止|止)')
+  return out
+ def unique(values): return next(iter(values)) if len(values)==1 else ''
+ pubs=collect(r'(?:发布日期|发布时间|发表时间|发布于)\s*:?\s*'+rx)
+ if not pubs and org!='待核实': pubs=collect(re.escape(org)+r'\s*'+rx)
+ pub=unique(pubs)
+ ends=collect(r'(?:申报截止(?:时间|日期)?|截止(?:时间|日期)?|延期至|延长至|最迟于|截至)\s*(?:为|至)?\s*:?\s*'+rx)
+ ends |= collect(rx+r'\s*(?:前(?:提交|报送|完成申报|完成|上传)|截止(?!\s*(?:日期|时间|:))|止)')
+ ends |= collect(r'(?:申报|提名|推荐|受理|报名)(?:时间|日期|期限)\s*:?\s*20\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}\s*日?\s*(?:至|到|—|–|~)\s*'+rx)
+ end=unique(ends)
+ if len(ends)>1: print('发现多个截止日期，留空待核实:',sorted(ends))
+ print('智能识别结果:',json.dumps(dict(title=title,org=org,level=level,category=category,published=pub,deadline=end),ensure_ascii=False))
  return dict(title=title,org=org,level=level,category=category,published=pub,deadline=end,url=url)
 
 def manual(op):
@@ -63,7 +91,8 @@ def manual(op):
  else:
   raw={k:os.environ.get('FIELD_'+k.upper(),'').strip() for k in ('title','org','level','category','published','deadline','url')}
   raw={k:('' if v=='清空' and k in ('published','deadline') else v) for k,v in raw.items() if v}
-  if op=='smart': raw=smart_fields(os.environ.get('NOTICE_TEXT',''),raw.get('url',''))
+  if op=='smart':
+   supplied=raw.copy(); raw=smart_fields(os.environ.get('NOTICE_TEXT',''),raw.get('url','')); raw.update(supplied)
   allowed={'title','org','level','category','published','deadline','url'}
   if not isinstance(raw,dict) or set(raw)-allowed: raise ValueError('字段无效')
   a=dict(old or {}); a.update(raw)
