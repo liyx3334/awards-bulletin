@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 清洗 / merge 合并 / split 拆分 / edit_source 编辑来源 / delete_source 删除来源'
+        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 清洗 / merge 合并 / split 拆分 / edit_source 编辑来源 / delete_source 删除来源 / hide 隐藏 / unhide 恢复展示'
         type: choice
-        options: [publish, crawl, smart, add, edit, delete, clean, merge, split, edit_source, delete_source]
+        options: [publish, crawl, smart, add, edit, delete, clean, merge, split, edit_source, delete_source, hide, unhide]
         default: publish
       item_id:
         description: '奖项编号；merge 用逗号分隔多个编号'
@@ -54,11 +54,15 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || github.actor == github.repository_owner)
     runs-on: ubuntu-latest
+    outputs:
+      data_hash: ${{ steps.package.outputs.data_hash }}
     permissions:
       contents: write
       pages: read
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -86,9 +90,22 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5
-      - run: |
+      - name: Package website
+        id: package
+        run: |
           mkdir -p _site
           cp index.html awards.js _site/
+          python - <<'PYCODE'
+          from pathlib import Path
+          import hashlib
+          p=Path('_site/index.html')
+          digest=hashlib.sha256(Path('_site/awards.js').read_bytes()).hexdigest()[:16]
+          s=p.read_text(encoding='utf-8')
+          assert 'src="awards.js"' in s
+          p.write_text(s.replace('src="awards.js"',f'src="awards.js?v={digest}"'),encoding='utf-8')
+          print('Published data hash:',digest)
+          PYCODE
+          echo "data_hash=$(sha256sum _site/awards.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
@@ -104,3 +121,21 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify published data
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_HASH: ${{ needs.build.outputs.data_hash }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 "${PAGE_URL%/}/awards.js?v=${EXPECTED_HASH}" -o /tmp/published-awards.js; then
+              actual=$(sha256sum /tmp/published-awards.js | cut -d' ' -f1)
+              if [ "$actual" = "$EXPECTED_HASH" ]; then
+                echo "Published data verified: $actual"
+                exit 0
+              fi
+            fi
+            sleep 10
+          done
+          echo '::error::Published data could not be verified; check Pages and retry publish.'
+          exit 1
