@@ -1,0 +1,106 @@
+name: 科技奖励管理与更新
+on:
+  schedule:
+    - cron: '17 0 * * 0'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除'
+        type: choice
+        options: [publish, crawl, smart, add, edit, delete]
+        default: publish
+      item_id:
+        description: '编辑或删除时填写网页条目编号'
+        type: string
+        required: false
+      title:
+        description: '标题'
+        type: string
+        required: false
+      org:
+        description: '主办组织'
+        type: string
+        required: false
+      level:
+        description: '级别：国家级 / 省部级 / 省级 / 市级 / 区县级 / 社会力量 / 行业'
+        type: string
+        required: false
+      category:
+        description: '类别：科技奖励 / 成果鉴定 / 协会奖项 / 人才资质'
+        type: string
+        required: false
+      published:
+        description: '发布日期 YYYY-MM-DD；不明可留空，编辑填清空可清除'
+        type: string
+        required: false
+      deadline:
+        description: '截止日期 YYYY-MM-DD；不明可留空，编辑填清空可清除'
+        type: string
+        required: false
+      url:
+        description: '原文链接 HTTP/HTTPS'
+        type: string
+        required: false
+      notice_text:
+        description: '智能新增：粘贴公开通知全文（标题、日期、主办方、申报要求等）'
+        type: string
+        required: false
+concurrency:
+  group: awards-main
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || github.actor == github.repository_owner)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4
+      - name: Update data
+        env:
+          OP: ${{ inputs.operation || 'publish' }}
+          ITEM_ID: ${{ inputs.item_id }}
+          FIELD_TITLE: ${{ inputs.title }}
+          FIELD_ORG: ${{ inputs.org }}
+          FIELD_LEVEL: ${{ inputs.level }}
+          FIELD_CATEGORY: ${{ inputs.category }}
+          FIELD_PUBLISHED: ${{ inputs.published }}
+          FIELD_DEADLINE: ${{ inputs.deadline }}
+          NOTICE_TEXT: ${{ inputs.notice_text }}
+          FIELD_URL: ${{ inputs.url }}
+        run: python update.py
+      - name: Save changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add awards.json awards.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update awards data'
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p _site
+          cp index.html awards.js _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
