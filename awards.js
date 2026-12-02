@@ -488,18 +488,273 @@ window.AWARDS_DATA = {
       "deadline": "",
       "url": "https://gdkch.org.cn/4/34134/2232792",
       "isNew": false
+    },
+    {
+      "id": "A3d012470f3",
+      "title": "关于撤销2024年“中轻万花杯”新质消费品 创新大赛奖项的公告",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.cnlic.org.cn/shows/27/32833.html",
+      "isNew": true
+    },
+    {
+      "id": "A19b1176565",
+      "title": "关于2025年度中国轻工业联合会科学技术奖励的决定",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.cnlic.org.cn/shows/27/27632.html",
+      "isNew": true
+    },
+    {
+      "id": "A63132c5a60",
+      "title": "关于开展升级和创新消费品(轻工第十三批)推荐工作的通知",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.cnlic.org.cn/shows/27/27631.html",
+      "isNew": true
+    },
+    {
+      "id": "A5d27f26fa8",
+      "title": "中国轻工业联合会科技奖励办公室",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.cnlic.org.cn/lists/27.html",
+      "isNew": true
+    },
+    {
+      "id": "Ab6fe63f4fb",
+      "title": "中国轻工业联合会拟提名2025年度国家科学技术奖项目公示",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://cnlic.org.cn/shows/32/27457.html",
+      "isNew": true
+    },
+    {
+      "id": "A0f8c7605f1",
+      "title": "关于2025年度中国轻工业联合会科学技术奖励申报工作的通知",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://cnlic.org.cn/shows/32/27400.html",
+      "isNew": true
+    },
+    {
+      "id": "Ae4024715ef",
+      "title": "关于开展第四批中国轻工业科技创新平台认定的通知",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "2024-06-15",
+      "url": "https://cnlic.org.cn/shows/32/26860.html",
+      "isNew": true
+    },
+    {
+      "id": "Af77dc984f3",
+      "title": "关于2024年度中国轻工业联合会科学技术奖励申报工作的通知",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://cnlic.org.cn/shows/32/26832.html",
+      "isNew": true
+    },
+    {
+      "id": "Ae1703e0c11",
+      "title": "关于第二十五届中国专利奖拟推荐项目的公示",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://cnlic.org.cn/shows/32/26770.html",
+      "isNew": true
+    },
+    {
+      "id": "A6e2f293f54",
+      "title": "关于2023年度国家科学技术奖中国轻工业联合会拟提名项目的公示",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://cnlic.org.cn/shows/32/26749.html",
+      "isNew": true
+    },
+    {
+      "title": "广东省科学技术厅关于组织申报2027年度科技基础条件建设、高水平科技期刊建设项目的通知 广东省科学技术厅",
+      "org": "广东省科学技术厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-26",
+      "deadline": "2026-12-04",
+      "url": "https://gdstc.gd.gov.cn/zwgk_n/tzgg/content/post_4970857.html",
+      "id": "Ae9808c2703",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "关于组织申报2026年度广东省科学技术奖的预通知",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-07-17",
+      "deadline": "",
+      "url": "https://kyy.scau.edu.cn/2026/0717/c11669a440447/page.htm",
+      "id": "Aefc23fedca",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "广东省科学技术厅关于组织申报2027年度广东省重点领域研发计划\"高端科学仪器\"专项项目的通知",
+      "org": "珠海市科技创新局 联系方式：0756-2229968",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-10-23",
+      "deadline": "2026-12-03",
+      "url": "https://www.zhuhai.gov.cn/kjcxj/gkmlpt/content/3/3952/post_3952330.html",
+      "id": "A72d4e46382",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "关于开展2027年度国家科技奖项目申报意向调查工作的通知",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-07-02",
+      "deadline": "",
+      "url": "https://portal.smu.edu.cn/kyy/info/1002/30576.htm",
+      "id": "Ac29c5591ff",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "关于组织申报2026年度创新广州科学技术奖的通知",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-11-02",
+      "deadline": "2026-12-15",
+      "url": "https://kjc.jnu.edu.cn/2026/1101/c34033a865851/page.htm",
+      "id": "Af8daca2152",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "关于组织申报2026年度创新广州科学技术奖的通知-广东药科大学科学技术部",
+      "org": "广东省卫生健康委员会",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-11-19",
+      "deadline": "2026-12-03",
+      "url": "https://keji.gdpu.edu.cn/info/1036/5127.htm",
+      "id": "Ab9b3ba5e39",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "2026年度创新广州科学技术奖申报时间、条件要求、扶持奖励",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-11-09",
+      "deadline": "2026-12-18",
+      "url": "https://www.gdktzx.com/detail/24570.html",
+      "id": "Ad1abb52eb1",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "广东省科学技术厅关于发布2027年度科学技术普及项目申报指南的通知",
+      "org": "广州市教育局",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-08-28",
+      "deadline": "",
+      "url": "https://jyj.gz.gov.cn/yw/tzgg/content/post_10982536.html",
+      "id": "A21864108f3",
+      "isNew": true,
+      "needsReview": true
+    },
+    {
+      "title": "关于申报2026年度“中国商业联合会科学技术奖——科技成就奖”的通知",
+      "org": "中国商业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-08-19",
+      "deadline": "",
+      "url": "https://www.funresearch.cn/award/NmI4MGVkNTctZDdmMi00ZjZmLThjODktMDc0ZGQwMGY0ZTI1",
+      "id": "A29a50abb3e",
+      "isNew": true,
+      "needsReview": true
     }
   ],
-  "lastCrawl": "2026-12-02 20:41:37 (UTC+8)",
+  "lastCrawl": "2026-12-02 21:02:59 (UTC+8)",
   "lastManual": null,
   "nextRun": "2026-12-06 08:17 (UTC+8)",
   "repository": "liyx3334/awards-bulletin",
   "crawlReport": {
-    "success": 5,
+    "success": 7,
     "failed": [
-      "中国轻工业联合会",
       "中国商业联合会"
     ],
-    "added": 0
+    "added": 19,
+    "search": {
+      "Bing RSS": {
+        "planned": 57,
+        "queries": 57,
+        "results": 538,
+        "added": 0,
+        "errors": 0,
+        "empty": 0,
+        "skipped": 0
+      },
+      "百度": {
+        "planned": 62,
+        "queries": 62,
+        "results": 0,
+        "added": 0,
+        "errors": 0,
+        "empty": 62,
+        "skipped": 0
+      },
+      "Google": {
+        "planned": 58,
+        "queries": 58,
+        "results": 0,
+        "added": 0,
+        "errors": 0,
+        "empty": 58,
+        "skipped": 0
+      },
+      "DuckDuckGo": {
+        "planned": 53,
+        "queries": 53,
+        "results": 96,
+        "added": 9,
+        "errors": 0,
+        "empty": 43,
+        "skipped": 0
+      }
+    }
   }
 };
