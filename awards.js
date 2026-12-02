@@ -16,11 +16,11 @@ window.AWARDS_DATA = {
     }
   ],
   "lastCrawl": "2026-12-02 22:48:34 (UTC+8)",
-  "lastManual": "2026-12-02 23:34:21 (UTC+8)",
+  "lastManual": "2026-12-03 00:12:47 (UTC+8)",
   "lastCleanup": "2026-12-02 23:13:25 (UTC+8)",
   "nextRun": "2026-12-06 08:17 (UTC+8)",
   "repository": "liyx3334/awards-bulletin",
-  "dataVersion": "46922849896-1-5560c11dab39",
+  "dataVersion": "46923349108-1-62e7cfffab28",
   "awards": [
     {
       "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
@@ -712,7 +712,7 @@ window.AWARDS_DATA = {
       "level": "省级",
       "category": "协会奖项",
       "published": "2026-11-02",
-      "deadline": "2026-10-31",
+      "deadline": "2026-11-27",
       "url": "https://gdkch.org.cn/4/9244/2261847",
       "originalTitle": "关于2026年广东省科技成果转化促进会科学技术奖申报延期的通知 - 广东省科技成果转化促进会",
       "datePoints": [
@@ -758,41 +758,23 @@ window.AWARDS_DATA = {
           "originalTitle": "关于2026年广东省科技成果转化促进会科学技术奖申报延期的通知 - 广东省科技成果转化促进会",
           "org": "广东省科技成果转化促进会",
           "published": "2026-11-02",
-          "deadline": "2026-10-31",
-          "datePoints": [
-            {
-              "date": "2026-10-31",
-              "type": "申报单位",
-              "evidence": "2026年广东省科技成果转化促进会科学技术奖原定申报截止时间为2026年10月31日",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2026-11-27",
-              "type": "申报单位",
-              "evidence": "因申报火热,为满足各申报主体要求,经研究决定2026年广东省科技成果转化促进会科学技术奖申报截止时间将延长至2026年11月27日,原定申报流程不变",
-              "inferredYear": false,
-              "extension": true
-            },
-            {
-              "date": "2026-11-27",
-              "type": "申报单位",
-              "evidence": "(一)申报周期:2026年6月29日起至2026年11月27日",
-              "inferredYear": false,
-              "extension": false
-            },
-            {
-              "date": "2026-11-27",
-              "type": "纸质材料",
-              "evidence": "(二)纸质材料:须于2026年11月27日前送达(以邮戳日期为准)粤科转会科学技术奖奖励办公室,逾期一律不予受理",
-              "inferredYear": false,
-              "extension": false
-            }
-          ],
+          "deadline": "2026-11-27",
           "needsReview": true,
-          "dateUnverified": true,
-          "reviewReason": "部分日期沿用历史记录，未从原文核实"
+          "dateUnverified": false,
+          "reviewReason": "部分日期沿用历史记录，未从原文核实",
+          "manual": true
         }
+      ],
+      "manualFields": [],
+      "deadlineCandidates": [
+        "2026-11-27"
+      ],
+      "dateConflict": false,
+      "updated": true,
+      "manual": true,
+      "groupProtected": true,
+      "groupAliases": [
+        "2026年度广东省科技成果转化促进会科学技术奖申报延期的通知-广东省科技成果转化促进会"
       ]
     },
     {
@@ -854,37 +836,6 @@ window.AWARDS_DATA = {
           "needsReview": true,
           "dateUnverified": true,
           "reviewReason": "原文未能重新核实，保留历史记录日期"
-        }
-      ]
-    },
-    {
-      "title": "回顾 | 聚焦AI人才提升,协会举办人工智能训练师及职称申报专题讲座-佛山市高新技术产业协会",
-      "org": "佛山市高新技术产业协会",
-      "level": "市级",
-      "category": "人才资质",
-      "published": "2026-03-12",
-      "deadline": "",
-      "url": "http://www.fsht.org.cn/jchg/10550.jhtml",
-      "originalTitle": "回顾 | 聚焦AI人才提升,协会举办人工智能训练师及职称申报专题讲座-佛山市高新技术产业协会",
-      "datePoints": [],
-      "needsReview": true,
-      "id": "Abf3a0e2dd1",
-      "isNew": false,
-      "dateUnverified": true,
-      "reviewReason": "部分日期沿用历史记录，未从原文核实",
-      "sources": [
-        {
-          "id": "Abf3a0e2dd1",
-          "url": "http://www.fsht.org.cn/jchg/10550.jhtml",
-          "title": "回顾 | 聚焦AI人才提升,协会举办人工智能训练师及职称申报专题讲座-佛山市高新技术产业协会",
-          "originalTitle": "回顾 | 聚焦AI人才提升,协会举办人工智能训练师及职称申报专题讲座-佛山市高新技术产业协会",
-          "org": "佛山市高新技术产业协会",
-          "published": "2026-03-12",
-          "deadline": "",
-          "datePoints": [],
-          "needsReview": true,
-          "dateUnverified": true,
-          "reviewReason": "部分日期沿用历史记录，未从原文核实"
         }
       ]
     },
