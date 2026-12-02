@@ -97,8 +97,92 @@ window.AWARDS_DATA = {
           "deadline": "",
           "datePoints": [],
           "needsReview": true
+        },
+        {
+          "id": "Aa27cf87e73",
+          "url": "https://cs.zzuli.edu.cn/2026/0419/c21499a350207/page.htm",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报通知",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        },
+        {
+          "id": "A3c9447a5f2",
+          "url": "https://www2.scut.edu.cn/ist/2025/0320/c29198a581572/page.htm",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报通知",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "2026-04-30",
+          "datePoints": [
+            {
+              "date": "2026-04-30",
+              "type": "申报单位",
+              "evidence": "1.请有意申报的项目组于2026年4月30日前与科研院联系,将申报奖种、等级、项目名称、负责人等信息发送至adkjzhk@scut.edu.cn"
+            },
+            {
+              "date": "2026-06-26",
+              "type": "内部截止",
+              "evidence": "请各学院于2026年6月26日前,将申报材料(书面版+电子版)及其他需要提交的材料统一报送科研院,《申请项目汇总表》电子版发至adkjzhk@scut.edu.cn,逾期不予受理"
+            },
+            {
+              "date": "2026-06-26",
+              "type": "网上申报",
+              "evidence": "网上填报系统启用时间:2026年4月10日12:00—6月26日12:00"
+            }
+          ],
+          "needsReview": true
+        },
+        {
+          "id": "Adbec70cdcf",
+          "url": "https://kyc.xzit.edu.cn/20/ef/c1585a205039/page.htm",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报通知",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        },
+        {
+          "id": "A0eaebee3a2",
+          "url": "http://kjc.www.sust.edu.cn/info/1055/7733.htm",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报通知",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        },
+        {
+          "id": "Aafe29a8d37",
+          "url": "https://kfy.hust.edu.cn/info/1444/14250.htm",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报通知",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "2026-06-26",
+          "datePoints": [
+            {
+              "date": "2026-06-30",
+              "type": "纸质材料",
+              "evidence": "请各申报单位于2026年6月30日前,将申报材料(纸质版)报送中国轻工业联合会奖励办公室,逾期不予受理"
+            },
+            {
+              "date": "2026-06-26",
+              "type": "网上申报",
+              "evidence": "网上填报系统启用时间:2026年4月10日12:00—6月26日12:00"
+            }
+          ],
+          "needsReview": true
         }
-      ]
+      ],
+      "updated": true,
+      "dateConflict": true
     },
     {
       "id": "04",
@@ -107,7 +191,7 @@ window.AWARDS_DATA = {
       "level": "社会力量",
       "category": "协会奖项",
       "published": "",
-      "deadline": "",
+      "deadline": "2026-07-10",
       "isNew": false,
       "url": "https://www.cgcc.org.cn/tzgg/1/54292.html",
       "datePoints": [],
@@ -125,8 +209,60 @@ window.AWARDS_DATA = {
           "deadline": "",
           "datePoints": [],
           "needsReview": true
+        },
+        {
+          "id": "A7b0214dd70",
+          "url": "https://kfy.hzau.edu.cn/info/1061/9392.htm",
+          "title": "2026年度“中国商业联合会科学技术奖”的通知",
+          "originalTitle": "关于申报2026年度“中国商业联合会科学技术奖”的通知",
+          "org": "中国商业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        },
+        {
+          "id": "Acb59c4a312",
+          "url": "https://kyc.zzuli.edu.cn/2026/0427/c3472a351157/page.htm",
+          "title": "2026年度 “中国商业联合会科学技术奖”的通知",
+          "originalTitle": "关于申报2026年度 “中国商业联合会科学技术奖”的通知",
+          "org": "中国商业联合会",
+          "published": "",
+          "deadline": "2026-07-10",
+          "datePoints": [
+            {
+              "date": "2026-07-10",
+              "type": "网上申报",
+              "evidence": "系统申报截止时间:2026年7月10日"
+            }
+          ],
+          "needsReview": true
+        },
+        {
+          "id": "Ad21311ccbe",
+          "url": "https://kyc.uzz.edu.cn/info/1078/2928.htm",
+          "title": "2026年度“中国商业联合会科学技术奖”的通知",
+          "originalTitle": "关于申报2026年度“中国商业联合会科学技术奖”的通知",
+          "org": "中国商业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        },
+        {
+          "id": "A1b864e4990",
+          "url": "https://kyc.haust.edu.cn/info/1059/13493.htm",
+          "title": "2026年度“中国商业联合会科学技术奖”的通知",
+          "originalTitle": "关于申报2026年度“中国商业联合会科学技术奖”的通知",
+          "org": "中国商业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
         }
-      ]
+      ],
+      "updated": true,
+      "dateConflict": false
     },
     {
       "id": "05",
@@ -517,7 +653,7 @@ window.AWARDS_DATA = {
       "datePoints": [],
       "needsReview": true,
       "id": "A0f8c7605f1",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "A0f8c7605f1",
@@ -544,7 +680,7 @@ window.AWARDS_DATA = {
       "datePoints": [],
       "needsReview": true,
       "id": "Af77dc984f3",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Af77dc984f3",
@@ -571,7 +707,7 @@ window.AWARDS_DATA = {
       "datePoints": [],
       "needsReview": true,
       "id": "Aefc23fedca",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Aefc23fedca",
@@ -598,7 +734,7 @@ window.AWARDS_DATA = {
       "datePoints": [],
       "needsReview": true,
       "id": "Ac29c5591ff",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Ac29c5591ff",
@@ -651,7 +787,7 @@ window.AWARDS_DATA = {
       ],
       "needsReview": true,
       "id": "Af8daca2152",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Af8daca2152",
@@ -700,6 +836,17 @@ window.AWARDS_DATA = {
           "deadline": "",
           "datePoints": [],
           "needsReview": true
+        },
+        {
+          "id": "Abbef1888fa",
+          "url": "https://kyy.scau.edu.cn/2026/1028/c11669a450061/page.htm",
+          "title": "2026年度创新广州科学技术奖申报通知",
+          "originalTitle": "关于组织开展2026年度创新广州科学技术奖申报工作的通知",
+          "org": "待核实",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
         }
       ],
       "updated": true,
@@ -717,7 +864,7 @@ window.AWARDS_DATA = {
       "datePoints": [],
       "needsReview": true,
       "id": "Ad1abb52eb1",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Ad1abb52eb1",
@@ -741,7 +888,7 @@ window.AWARDS_DATA = {
       "deadline": "",
       "url": "https://www.funresearch.cn/award/NmI4MGVkNTctZDdmMi00ZjZmLThjODktMDc0ZGQwMGY0ZTI1",
       "id": "A29a50abb3e",
-      "isNew": true,
+      "isNew": false,
       "needsReview": true,
       "datePoints": [],
       "reviewReason": "原文未能重新核实",
@@ -770,7 +917,7 @@ window.AWARDS_DATA = {
       "url": "https://example.com/awards-test-2027",
       "id": "M31f0319611",
       "manual": true,
-      "isNew": true,
+      "isNew": false,
       "noticeText": "【系统测试】关于开展2027年度材料技术创新奖申报工作的通知  各有关单位： 为推动材料科学与技术创新，现开展2027年度材料技术创新奖申报工作。  一、主办单位：材料技术测试协会 二、奖项类别：科学技术奖 三、申报范围：新材料、环境净化、机械制造及家电技术领域的科研成果。 四、申报对象：企业、高等院校及科研机构。 五、申报截止日期：2027年2月28日。  材料技术测试协会 2026年12月2日  本通知仅用于系统测试，并非真实奖项。",
       "needsReview": true,
       "originalTitle": "【系统测试】关于开展2027年度材料技术创新奖申报工作的通知",
@@ -788,9 +935,419 @@ window.AWARDS_DATA = {
           "needsReview": true
         }
       ]
+    },
+    {
+      "title": "2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 中轻联通知公告 - 中国轻工业联合会",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.cnlic.org.cn/shows/27/27634.html",
+      "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 中轻联通知公告 - 中国轻工业联合会",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "Aba8d46cd73",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Aba8d46cd73",
+          "url": "https://www.cnlic.org.cn/shows/27/27634.html",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 中轻联通知公告 - 中国轻工业联合会",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 中轻联通知公告 - 中国轻工业联合会",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 综合业务部 - 中国轻工业联合会",
+      "org": "中国轻工业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://cnlic.org.cn/shows/32/27652.html",
+      "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 综合业务部 - 中国轻工业联合会",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "Ac82f776830",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Ac82f776830",
+          "url": "https://cnlic.org.cn/shows/32/27652.html",
+          "title": "2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 综合业务部 - 中国轻工业联合会",
+          "originalTitle": "关于2026年度中国轻工业联合会科学技术奖励申报工作的通知 - 综合业务部 - 中国轻工业联合会",
+          "org": "中国轻工业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2026年度广东省科学技术奖申报要点提示",
+      "org": "深圳市计算机学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "2025-01-06",
+      "url": "https://www.szccf.org.cn/?p=8088",
+      "originalTitle": "2026年度广东省科学技术奖申报要点提示",
+      "datePoints": [
+        {
+          "date": "2025-01-06",
+          "type": "申报单位",
+          "evidence": "2024 年度通知12 月初发布、完成单位 2025-01-06 截止"
+        },
+        {
+          "date": "2026-01-04",
+          "type": "网上申报",
+          "evidence": "2025 年度通知 2025-11-24 发布、系统 2025-12-03 开放、完成单位2026-01-04 截止、提名者2026-01-14 截止、书面材料2026-01-23 截止"
+        },
+        {
+          "date": "2026-01-14",
+          "type": "网上申报",
+          "evidence": "2025 年度通知 2025-11-24 发布、系统 2025-12-03 开放、完成单位2026-01-04 截止、提名者2026-01-14 截止、书面材料2026-01-23 截止"
+        },
+        {
+          "date": "2026-01-23",
+          "type": "网上申报",
+          "evidence": "2025 年度通知 2025-11-24 发布、系统 2025-12-03 开放、完成单位2026-01-04 截止、提名者2026-01-14 截止、书面材料2026-01-23 截止"
+        }
+      ],
+      "needsReview": true,
+      "id": "Ad0045e1b42",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Ad0045e1b42",
+          "url": "https://www.szccf.org.cn/?p=8088",
+          "title": "2026年度广东省科学技术奖申报要点提示",
+          "originalTitle": "2026年度广东省科学技术奖申报要点提示",
+          "org": "深圳市计算机学会",
+          "published": "",
+          "deadline": "2025-01-06",
+          "datePoints": [
+            {
+              "date": "2025-01-06",
+              "type": "申报单位",
+              "evidence": "2024 年度通知12 月初发布、完成单位 2025-01-06 截止"
+            },
+            {
+              "date": "2026-01-04",
+              "type": "网上申报",
+              "evidence": "2025 年度通知 2025-11-24 发布、系统 2025-12-03 开放、完成单位2026-01-04 截止、提名者2026-01-14 截止、书面材料2026-01-23 截止"
+            },
+            {
+              "date": "2026-01-14",
+              "type": "网上申报",
+              "evidence": "2025 年度通知 2025-11-24 发布、系统 2025-12-03 开放、完成单位2026-01-04 截止、提名者2026-01-14 截止、书面材料2026-01-23 截止"
+            },
+            {
+              "date": "2026-01-23",
+              "type": "网上申报",
+              "evidence": "2025 年度通知 2025-11-24 发布、系统 2025-12-03 开放、完成单位2026-01-04 截止、提名者2026-01-14 截止、书面材料2026-01-23 截止"
+            }
+          ],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "佛山市科学技术局举办2026年度广东省科学技术奖申报培训暨培育工作会议",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.sohu.com/a/1105379936_121118712",
+      "originalTitle": "佛山市科学技术局举办2026年度广东省科学技术奖申报培训暨培育工作会议",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "A009206da1d",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A009206da1d",
+          "url": "https://www.sohu.com/a/1105379936_121118712",
+          "title": "佛山市科学技术局举办2026年度广东省科学技术奖申报培训暨培育工作会议",
+          "originalTitle": "佛山市科学技术局举办2026年度广东省科学技术奖申报培训暨培育工作会议",
+          "org": "待核实",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2025-07-31",
+      "url": "https://www.gdktzx.com/detail/22658.html",
+      "originalTitle": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
+      "datePoints": [
+        {
+          "date": "2026-07-31",
+          "type": "申报单位",
+          "evidence": "3.推荐候选人在行业长期从事技术或技术管理,有在佛山企事业单位工作10年及以上经验(计算时间截止至2026年7月31日)"
+        },
+        {
+          "date": "2025-07-31",
+          "type": "申报单位",
+          "evidence": "4.高新技术进步奖(一、二、三等奖)要求成果已整体应用1年及以上(即2025年7月31日前已应用)并需按照管理办法有关要求提供应用情况和效果(效益)佐证材料"
+        },
+        {
+          "date": "2025-07-31",
+          "type": "申报单位",
+          "evidence": "涉及有行政许可审批要求的,必须提交相应的行业许可批准证明材料(如新药、医疗器械、植物新品种、农药、化肥、兽药、食品、通信设备、电力设备、压力容器、“三废”排放、动物实验等),且获得批准时间达到1年及以上,即2025年7月31日前已获得批准"
+        },
+        {
+          "date": "2025-07-31",
+          "type": "申报单位",
+          "evidence": "土木建筑工程整体工程类项目要提交2025年7月31日前的整体工程竣工验收报告"
+        }
+      ],
+      "needsReview": true,
+      "id": "A780fd56d96",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A780fd56d96",
+          "url": "https://www.gdktzx.com/detail/22658.html",
+          "title": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
+          "originalTitle": "第七届佛山高新技术进步奖申报时间、条件要求、奖励政策",
+          "org": "待核实",
+          "published": "",
+          "deadline": "2025-07-31",
+          "datePoints": [
+            {
+              "date": "2026-07-31",
+              "type": "申报单位",
+              "evidence": "3.推荐候选人在行业长期从事技术或技术管理,有在佛山企事业单位工作10年及以上经验(计算时间截止至2026年7月31日)"
+            },
+            {
+              "date": "2025-07-31",
+              "type": "申报单位",
+              "evidence": "4.高新技术进步奖(一、二、三等奖)要求成果已整体应用1年及以上(即2025年7月31日前已应用)并需按照管理办法有关要求提供应用情况和效果(效益)佐证材料"
+            },
+            {
+              "date": "2025-07-31",
+              "type": "申报单位",
+              "evidence": "涉及有行政许可审批要求的,必须提交相应的行业许可批准证明材料(如新药、医疗器械、植物新品种、农药、化肥、兽药、食品、通信设备、电力设备、压力容器、“三废”排放、动物实验等),且获得批准时间达到1年及以上,即2025年7月31日前已获得批准"
+            },
+            {
+              "date": "2025-07-31",
+              "type": "申报单位",
+              "evidence": "土木建筑工程整体工程类项目要提交2025年7月31日前的整体工程竣工验收报告"
+            }
+          ],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2027年度粤澳科技创新联合资助专题申报时间、条件要求、扶持奖励",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "",
+      "url": "https://www.gdktzx.com/detail/24195.html",
+      "originalTitle": "2027年度粤澳科技创新联合资助专题申报时间、条件要求、扶持奖励",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "Aede7aed37d",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Aede7aed37d",
+          "url": "https://www.gdktzx.com/detail/24195.html",
+          "title": "2027年度粤澳科技创新联合资助专题申报时间、条件要求、扶持奖励",
+          "originalTitle": "2027年度粤澳科技创新联合资助专题申报时间、条件要求、扶持奖励",
+          "org": "待核实",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2026年度“机械工业科学技术奖” 提名通知",
+      "org": "科技发展研究院",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2026-03-31",
+      "url": "https://kjc.usst.edu.cn/_t17/2026/0104/c809a67152/page.htm",
+      "originalTitle": "关于组织开展2026年度“机械工业科学技术奖” 提名工作的通知",
+      "datePoints": [
+        {
+          "date": "2026-03-31",
+          "type": "申报单位",
+          "evidence": "2026年度“机械工业科学技术奖”提名工作于2026年1月1日至3月31日进行"
+        }
+      ],
+      "needsReview": true,
+      "id": "A70c6ce4447",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A70c6ce4447",
+          "url": "https://kjc.usst.edu.cn/_t17/2026/0104/c809a67152/page.htm",
+          "title": "2026年度“机械工业科学技术奖” 提名通知",
+          "originalTitle": "关于组织开展2026年度“机械工业科学技术奖” 提名工作的通知",
+          "org": "科技发展研究院",
+          "published": "",
+          "deadline": "2026-03-31",
+          "datePoints": [
+            {
+              "date": "2026-03-31",
+              "type": "申报单位",
+              "evidence": "2026年度“机械工业科学技术奖”提名工作于2026年1月1日至3月31日进行"
+            }
+          ],
+          "needsReview": true
+        },
+        {
+          "id": "A60874258f9",
+          "url": "https://www.usst.edu.cn/2026/0104/c956a67152/page.htm",
+          "title": "2026年度“机械工业科学技术奖” 提名通知",
+          "originalTitle": "关于组织开展2026年度“机械工业科学技术奖” 提名工作的通知",
+          "org": "科技发展研究院",
+          "published": "",
+          "deadline": "2026-03-31",
+          "datePoints": [
+            {
+              "date": "2026-03-31",
+              "type": "申报单位",
+              "evidence": "2026年度“机械工业科学技术奖”提名工作于2026年1月1日至3月31日进行"
+            }
+          ],
+          "needsReview": true
+        }
+      ],
+      "updated": true,
+      "dateConflict": false
+    },
+    {
+      "title": "2026 年度“机械工业科学技术奖”提名工作的通知_中国焊接学会、中国机械工程学会焊接分会",
+      "org": "中国焊接学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "https://m.cwschina.org.cn/site/content/2629.html",
+      "originalTitle": "关于开展 2026 年度“机械工业科学技术奖”提名工作的通知_中国焊接学会、中国机械工程学会焊接分会",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "Ada7bca34b0",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Ada7bca34b0",
+          "url": "https://m.cwschina.org.cn/site/content/2629.html",
+          "title": "2026 年度“机械工业科学技术奖”提名工作的通知_中国焊接学会、中国机械工程学会焊接分会",
+          "originalTitle": "关于开展 2026 年度“机械工业科学技术奖”提名工作的通知_中国焊接学会、中国机械工程学会焊接分会",
+          "org": "中国焊接学会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2026年度“机械工业科学技术奖”的通知",
+      "org": "中国机械制造工艺协会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "",
+      "url": "http://www.cammt.org.cn/rdoc.asp?vid=184",
+      "originalTitle": "关于提名2026年度“机械工业科学技术奖”的通知",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "Aa7f084f976",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Aa7f084f976",
+          "url": "http://www.cammt.org.cn/rdoc.asp?vid=184",
+          "title": "2026年度“机械工业科学技术奖”的通知",
+          "originalTitle": "关于提名2026年度“机械工业科学技术奖”的通知",
+          "org": "中国机械制造工艺协会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2026年度中国商业联合会科学技术奖申报通知",
+      "org": "中国商业联合会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "2026-07-01",
+      "url": "https://kyc.jnmc.edu.cn/2026/0207/c1654a178443/page.htm",
+      "originalTitle": "关于开展2026年度中国商业联合会科学技术奖申报工作的通知",
+      "datePoints": [
+        {
+          "date": "2026-07-01",
+          "type": "纸质材料",
+          "evidence": "2026年7月1日16:00前将申报书主件和附件电子版及签字盖章的科研成果奖励申报承诺书(二级单位)(附件5)扫描件发送至指定邮箱,纸质版原件一份报送科研处办公楼211室,"
+        }
+      ],
+      "needsReview": true,
+      "id": "A444793f835",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A444793f835",
+          "url": "https://kyc.jnmc.edu.cn/2026/0207/c1654a178443/page.htm",
+          "title": "2026年度中国商业联合会科学技术奖申报通知",
+          "originalTitle": "关于开展2026年度中国商业联合会科学技术奖申报工作的通知",
+          "org": "中国商业联合会",
+          "published": "",
+          "deadline": "2026-07-01",
+          "datePoints": [
+            {
+              "date": "2026-07-01",
+              "type": "纸质材料",
+              "evidence": "2026年7月1日16:00前将申报书主件和附件电子版及签字盖章的科研成果奖励申报承诺书(二级单位)(附件5)扫描件发送至指定邮箱,纸质版原件一份报送科研处办公楼211室,"
+            }
+          ],
+          "needsReview": true
+        },
+        {
+          "id": "A1ce4cea419",
+          "url": "https://kxyjy.njau.edu.cn/info/1063/12820.htm",
+          "title": "2026年度“中国商业联合会科学技术奖”申报通知",
+          "originalTitle": "关于开展2026年度“中国商业联合会科学技术奖”申报工作的通知",
+          "org": "中国商业联合会",
+          "published": "",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ],
+      "updated": true,
+      "dateConflict": false
     }
   ],
-  "lastCrawl": "2026-12-02 21:02:59 (UTC+8)",
+  "lastCrawl": "2026-12-02 22:48:34 (UTC+8)",
   "lastManual": "2026-12-02 21:51:32 (UTC+8)",
   "nextRun": "2026-12-06 08:17 (UTC+8)",
   "repository": "liyx3334/awards-bulletin",
@@ -799,12 +1356,12 @@ window.AWARDS_DATA = {
     "failed": [
       "中国商业联合会"
     ],
-    "added": 19,
+    "added": 22,
     "search": {
       "Bing RSS": {
         "planned": 57,
         "queries": 57,
-        "results": 538,
+        "results": 566,
         "added": 0,
         "errors": 0,
         "empty": 0,
@@ -832,7 +1389,7 @@ window.AWARDS_DATA = {
         "planned": 53,
         "queries": 53,
         "results": 96,
-        "added": 9,
+        "added": 20,
         "errors": 0,
         "empty": 43,
         "skipped": 0
