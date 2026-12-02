@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除'
+        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 历史清洗'
         type: choice
-        options: [publish, crawl, smart, add, edit, delete]
+        options: [publish, crawl, smart, add, edit, delete, clean]
         default: publish
       item_id:
         description: '编辑或删除时填写网页条目编号'
@@ -104,3 +104,4 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
