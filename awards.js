@@ -706,10 +706,24 @@ window.AWARDS_DATA = {
       "id": "A29a50abb3e",
       "isNew": true,
       "needsReview": true
+    },
+    {
+      "title": "【系统测试】关于开展2027年度材料技术创新奖申报工作的通知",
+      "org": "材料技术测试协会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-12-02",
+      "deadline": "2027-02-28",
+      "url": "https://example.com/awards-test-2027",
+      "id": "M31f0319611",
+      "manual": true,
+      "isNew": true,
+      "noticeText": "【系统测试】关于开展2027年度材料技术创新奖申报工作的通知  各有关单位： 为推动材料科学与技术创新，现开展2027年度材料技术创新奖申报工作。  一、主办单位：材料技术测试协会 二、奖项类别：科学技术奖 三、申报范围：新材料、环境净化、机械制造及家电技术领域的科研成果。 四、申报对象：企业、高等院校及科研机构。 五、申报截止日期：2027年2月28日。  材料技术测试协会 2026年12月2日  本通知仅用于系统测试，并非真实奖项。",
+      "needsReview": true
     }
   ],
   "lastCrawl": "2026-12-02 21:02:59 (UTC+8)",
-  "lastManual": null,
+  "lastManual": "2026-12-02 21:43:07 (UTC+8)",
   "nextRun": "2026-12-06 08:17 (UTC+8)",
   "repository": "liyx3334/awards-bulletin",
   "crawlReport": {
