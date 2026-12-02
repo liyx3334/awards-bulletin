@@ -79,7 +79,7 @@ window.AWARDS_DATA = {
       "category": "协会奖项",
       "published": "2026-05-09",
       "deadline": "2026-10-10",
-      "isNew": true,
+      "isNew": false,
       "url": "http://www.fsht.org.cn/"
     },
     {
@@ -90,7 +90,7 @@ window.AWARDS_DATA = {
       "category": "协会奖项",
       "published": "2026-10-26",
       "deadline": "2026-11-24",
-      "isNew": true,
+      "isNew": false,
       "url": "https://gdaa.org.cn/newsdetail-index-cid-1-id-1724.html"
     },
     {
@@ -101,7 +101,7 @@ window.AWARDS_DATA = {
       "category": "协会奖项",
       "published": "2026-11-02",
       "deadline": "2026-11-27",
-      "isNew": true,
+      "isNew": false,
       "url": "https://gdkch.org.cn/4/9244/2261847"
     },
     {
@@ -112,12 +112,394 @@ window.AWARDS_DATA = {
       "category": "协会奖项",
       "published": "2026-10-28",
       "deadline": "2026-12-18",
-      "isNew": true,
+      "isNew": false,
       "url": "https://portal.smu.edu.cn/kyy/info/1002/32536.htm"
+    },
+    {
+      "id": "A10a78ffcc7",
+      "title": "广东省科学技术厅关于组织申报2027年度科技基础条件建设、高水平科技期刊建设项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-26",
+      "deadline": "2026-12-04",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4970859.html",
+      "isNew": true
+    },
+    {
+      "id": "A6e11974d23",
+      "title": "广东省科学技术厅关于组织申报2026—2027年度广东省重点领域研发计划“量子创新应用”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-23",
+      "deadline": "2026-12-03",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4970295.html",
+      "isNew": true
+    },
+    {
+      "id": "A03a2f8d787",
+      "title": "广东省科学技术厅关于组织申报2027年度B类粤港澳联合实验室建设的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-23",
+      "deadline": "",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4970165.html",
+      "isNew": true
+    },
+    {
+      "id": "Aa5be36c18a",
+      "title": "广东省科学技术厅关于组织申报2026—2027年度广东省重点领域研发计划“低空与商业航天”专项的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-23",
+      "deadline": "2026-12-03",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4970078.html",
+      "isNew": true
+    },
+    {
+      "id": "A73d0891b99",
+      "title": "广东省科学技术厅关于组织申报2027年度广东省重点领域研发计划“高端科学仪器”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-22",
+      "deadline": "2026-12-03",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4969616.html",
+      "isNew": true
+    },
+    {
+      "id": "A011196fba0",
+      "title": "广东省科学技术厅关于组织申报2027年度广东省重点领域研发计划“脑机接口”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-20",
+      "deadline": "2026-12-03",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4968679.html",
+      "isNew": true
+    },
+    {
+      "id": "Afe4f9f1e9c",
+      "title": "广东省科学技术厅关于发布2026年度粤港科技创新联合资助专题申报指南的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-10-12",
+      "deadline": "2026-12-18",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4965480.html",
+      "isNew": true
+    },
+    {
+      "id": "A310057f199",
+      "title": "广东省科学技术厅关于发布2027年度粤澳科技创新联合资助专题申报指南的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-09-18",
+      "deadline": "2026-11-24",
+      "url": "https://gdstc.gd.gov.cn/pro/tzgg/content/post_4957109.html",
+      "isNew": true
+    },
+    {
+      "id": "Ad1ea1b717d",
+      "title": "广东省科学技术厅关于组织申报2027年度广东省重点领域研发计划“人工智能”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-09-02",
+      "deadline": "2026-10-12",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4950225.html",
+      "isNew": true
+    },
+    {
+      "id": "A679fe9269a",
+      "title": "广东省科学技术厅关于组织申报2027年度省重点领域研发计划“芯片设计与制造”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-08-18",
+      "deadline": "2026-09-30",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4944015.html",
+      "isNew": true
+    },
+    {
+      "id": "A1c9f57f436",
+      "title": "广东省科学技术厅关于组织申报2026～2027年度省重点领域研发计划“智能机器人”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-08-06",
+      "deadline": "2026-09-17",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4939159.html",
+      "isNew": true
+    },
+    {
+      "id": "A81363c8248",
+      "title": "广东省科学技术厅 广东省应急管理厅关于组织申报2026年度广东省重点领域研发计划“社会治理能力提升”（自然灾害防治）专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-07-29",
+      "deadline": "2026-09-10",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4935063.html",
+      "isNew": true
+    },
+    {
+      "id": "Af99c79ccf9",
+      "title": "广东省科学技术厅 广东省水利厅关于组织申报2026年度广东省重点领域研发计划“社会治理能力提升”（自然灾害防治）专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-07-29",
+      "deadline": "2026-09-10",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4935053.html",
+      "isNew": true
+    },
+    {
+      "id": "A02791a1f6a",
+      "title": "广东省科学技术厅关于组织申报2027年度广东省重点领域研发计划“生物育种”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-07-22",
+      "deadline": "2026-08-31",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4928014.html",
+      "isNew": true
+    },
+    {
+      "id": "Ae01aff0487",
+      "title": "广东省科学技术厅关于组织申报2027年度广东省重点领域研发计划“现代农业”专项项目的通知",
+      "org": "广东省科技厅",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "2026-07-22",
+      "deadline": "2026-08-31",
+      "url": "http://gdstc.gd.gov.cn/pro/tzgg/content/post_4928010.html",
+      "isNew": true
+    },
+    {
+      "id": "A3934fee3fa",
+      "title": "【科技奖励】关于组织推荐2026年度北京市科...",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-12-02",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4551.html",
+      "isNew": true
+    },
+    {
+      "id": "A55822a1681",
+      "title": "》 创新成果路演开启申报·第九届国际复合材料产业...",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-09-17",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4417.html",
+      "isNew": true
+    },
+    {
+      "id": "Afb0701aadd",
+      "title": "》 【科技奖励】7月31日截止——2026年度科学技术...",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-07-03",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4329.html",
+      "isNew": true
+    },
+    {
+      "id": "A81cdfaea30",
+      "title": "》 2026年度第二期科技成果评价申报即将截止！",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "成果鉴定",
+      "published": "2026-06-24",
+      "deadline": "2025-06-30",
+      "url": "https://www.csfcm.org.cn/site/content/4316.html",
+      "isNew": true
+    },
+    {
+      "id": "A9fa4427063",
+      "title": "》 关于公布2026年度第一期科技成果评价结果的公告",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "成果鉴定",
+      "published": "2026-06-05",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4262.html",
+      "isNew": true
+    },
+    {
+      "id": "A622fe6ab1b",
+      "title": "》 关于开展第八届中国复合材料学会青年科技奖评选...",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-03-30",
+      "deadline": "2026-05-31",
+      "url": "https://www.csfcm.org.cn/site/content/4171.html",
+      "isNew": true
+    },
+    {
+      "id": "A44ba313314",
+      "title": "》 关于开展第四届全国创新争先奖候选集体推荐工作...",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-03-11",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4149.html",
+      "isNew": true
+    },
+    {
+      "id": "Ad0a97e740e",
+      "title": "》 【科技奖励】2026年度科学技术奖申报解读",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-03-09",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4144.html",
+      "isNew": true
+    },
+    {
+      "id": "Abf3575250d",
+      "title": "》 关于开展第四届全国创新争先奖候选人推荐工作的...",
+      "org": "中国复合材料学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-03-07",
+      "deadline": "",
+      "url": "https://www.csfcm.org.cn/site/content/4142.html",
+      "isNew": true
+    },
+    {
+      "id": "Abf3a0e2dd1",
+      "title": "回顾 | 聚焦AI人才提升，协会举办人工智能训练师及职称申报专题讲座",
+      "org": "佛山市高新技术产业协会",
+      "level": "市级",
+      "category": "人才资质",
+      "published": "2026-03-12",
+      "deadline": "",
+      "url": "http://www.fsht.org.cn/jchg/10550.jhtml",
+      "isNew": true
+    },
+    {
+      "id": "Ad07a046907",
+      "title": "基于管道机器人的大口径压力钢管现场焊接接口防腐施工工艺 顺利通过科技成果鉴定",
+      "org": "广东省防腐蚀协会",
+      "level": "省级",
+      "category": "成果鉴定",
+      "published": "",
+      "deadline": "",
+      "url": "https://gdaa.org.cn/newsdetail-index-cid-2-id-1740.html",
+      "isNew": true
+    },
+    {
+      "id": "A7f6ebf8433",
+      "title": "油气管道氢脆风险监测与防控关键技术等两项成果顺利通过科技成果鉴定",
+      "org": "广东省防腐蚀协会",
+      "level": "省级",
+      "category": "成果鉴定",
+      "published": "",
+      "deadline": "",
+      "url": "https://gdaa.org.cn/newsdetail-index-cid-2-id-1739.html",
+      "isNew": true
+    },
+    {
+      "id": "A9584c981b8",
+      "title": "广东省科学技术奖申报辅导",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "",
+      "url": "https://gdkch.org.cn/4/34174",
+      "isNew": true
+    },
+    {
+      "id": "A45d2e3e12c",
+      "title": "广东省科协科技成果转化联合体关于延长2025年度广东未来产业十大科技进展遴选申报期限的通知 2026-10-09",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2026-10-30",
+      "url": "https://gdkch.org.cn/4/9244/2257773",
+      "isNew": true
+    },
+    {
+      "id": "A34d421663f",
+      "title": "转发 | 广东省科学技术厅关于开展2026年度部级科技型企业孵化器推荐工作的通知 2026-08-12",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "",
+      "url": "https://gdkch.org.cn/4/9244/2240866",
+      "isNew": true
+    },
+    {
+      "id": "Aad345d2bdd",
+      "title": "广东省科技成果转化促进会2026年中国科协青年科技人才培育工程工程师专项计划提名公示 2026-08-12",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "人才资质",
+      "published": "2026-08-12",
+      "deadline": "",
+      "url": "https://gdkch.org.cn/4/9244/2240789",
+      "isNew": true
+    },
+    {
+      "id": "A8f43be0180",
+      "title": "广东省科技成果转化促进会组织召开“面向GW级产线的钙钛矿薄膜电池超快激光精密划线系统”科技成果评价会",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "成果鉴定",
+      "published": "",
+      "deadline": "",
+      "url": "https://gdkch.org.cn/4/34136/2211519",
+      "isNew": true
+    },
+    {
+      "id": "A9a8e25e8e9",
+      "title": "转发 | 广东省科学技术厅关于组织申报2027年度省重点领域研发计划“重点新材料”专项项目的通知",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2026-08-31",
+      "url": "https://gdkch.org.cn/4/34134/2238854",
+      "isNew": true
+    },
+    {
+      "id": "Adfdc2b9ec6",
+      "title": "关于组织申报2026年广东省科技成果转化促进会科学技术奖的通知 2026-06-29",
+      "org": "广东省科技成果转化促进会",
+      "level": "省级",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "",
+      "url": "https://gdkch.org.cn/4/34134/2232792",
+      "isNew": true
     }
   ],
-  "lastCrawl": null,
+  "lastCrawl": "2026-12-02 20:37:55 (UTC+8)",
   "lastManual": null,
   "nextRun": "2026-12-06 08:17 (UTC+8)",
-  "repository": "liyx3334/awards-bulletin"
+  "repository": "liyx3334/awards-bulletin",
+  "crawlReport": {
+    "success": 5,
+    "failed": [
+      "中国轻工业联合会",
+      "中国商业联合会"
+    ],
+    "added": 34
+  }
 };
