@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 清洗 / merge 合并 / split 拆分 / edit_source 编辑来源 / delete_source 删除来源 / hide 隐藏 / unhide 恢复展示'
+        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 清洗 / merge 合并 / split 拆分 / edit_source 编辑来源 / delete_source 删除来源 / hide 隐藏 / unhide 恢复展示 / batch 批量管理'
         type: choice
-        options: [publish, crawl, smart, add, edit, delete, clean, merge, split, edit_source, delete_source, hide, unhide]
+        options: [publish, crawl, smart, add, edit, delete, clean, merge, split, edit_source, delete_source, hide, unhide, batch]
         default: publish
       item_id:
         description: '奖项编号；merge 用逗号分隔多个编号'
@@ -42,7 +42,7 @@ on:
         type: string
         required: false
       notice_text:
-        description: '智能新增：粘贴公开通知全文（标题、日期、主办方、申报要求等）'
+        description: 'smart 粘贴公开通知全文；batch 粘贴批量管理页面生成的指令（或中文指令）'
         type: string
         required: false
 concurrency:
@@ -94,15 +94,15 @@ jobs:
         id: package
         run: |
           mkdir -p _site
-          cp index.html awards.js _site/
+          cp index.html admin.html awards.js _site/
           python - <<'PYCODE'
           from pathlib import Path
           import hashlib
-          p=Path('_site/index.html')
           digest=hashlib.sha256(Path('_site/awards.js').read_bytes()).hexdigest()[:16]
-          s=p.read_text(encoding='utf-8')
-          assert 'src="awards.js"' in s
-          p.write_text(s.replace('src="awards.js"',f'src="awards.js?v={digest}"'),encoding='utf-8')
+          for p in (Path('_site/index.html'), Path('_site/admin.html')):
+              s=p.read_text(encoding='utf-8')
+              assert 'src="awards.js"' in s
+              p.write_text(s.replace('src="awards.js"',f'src="awards.js?v={digest}"'),encoding='utf-8')
           print('Published data hash:',digest)
           PYCODE
           echo "data_hash=$(sha256sum _site/awards.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
