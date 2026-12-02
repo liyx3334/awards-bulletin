@@ -197,6 +197,7 @@
     .form-grid { grid-template-columns: 1fr; }
     .topbar .stamp { display: none; }
   }
+.source-list{margin-top:12px;font-size:13px;color:var(--primary);border-top:1px solid var(--hairline);padding-top:8px}.source-list summary{cursor:pointer}.source-list a{color:var(--primary);overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -274,6 +275,13 @@
     return { key: "open", cls: "open", text: "申报中" };
   }
 
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? esc(u) : '#'; }
+  function sourcesHtml(a) {
+    var sources=a.sources || [a];
+    return '<details class="source-list"><summary>相关申报通知（'+sources.length+'个来源）</summary>'+sources.map(function(x,i){
+      return '<div style="padding:10px 4px;border-top:1px solid #dde5f1"><a target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">'+(i+1)+'. '+esc(x.originalTitle||x.title||a.title)+'</a><div class="org">发布：'+fmt(x.published)+' · 截止：'+fmt(x.deadline)+'</div>'+ (x.datePoints||[]).map(function(p){return '<div class="org">'+esc(p.type)+'：'+esc(p.date)+'<div>'+esc(p.evidence)+'</div></div>';}).join('')+'</div>';
+    }).join('')+'</details>';
+  }
   // 页眉页脚
   document.getElementById("issue-sub").innerHTML =
     esc(DATA.org) + " · " + esc(DATA.updateCycle) + " ｜ " + esc(DATA.notice);
@@ -360,7 +368,7 @@
       card.setAttribute("aria-label", a.title + "，点击查看详情");
       card.innerHTML =
         '<div class="line1"><h3>' + esc(a.title) + '</h3>' +
-        (a.isNew ? '<span class="chip new">NEW</span>' : '') + '</div>' +
+        (a.isNew ? '<span class="chip new">NEW</span>' : a.updated ? '<span class="chip">UPDATED</span>' : '') + '</div>' +
         '<div class="org"><b>' + esc(a.org) + '</b> · ' + esc(a.level) + '</div>' +
         '<div class="line2">' +
           '<div class="left"><span class="chip">' + esc(a.category) + '</span>' +
@@ -369,8 +377,9 @@
             '<span>截止 <b>' + fmt(a.deadline) + '</b></span>' +
           '</div></div>' +
           '<div class="right"><span class="status ' + st.cls + '">' + st.text + '</span></div>' +
-        '</div>';
+        '</div>' + (a.dateConflict ? '<p class="org">不同来源截止日期不一致，请核对原文</p>' : '') + sourcesHtml(a);
       card.addEventListener("click", function (e) {
+        if (e.target.closest("details")) return;
         openModal(a);
       });
       card.addEventListener("keydown", function (e) {
@@ -396,12 +405,13 @@
       '<dl>' +
       '<dt>发布日期</dt><dd>' + fmt(a.published) + '</dd>' +
       '<dt>截止日期</dt><dd>' + fmt(a.deadline) + '（' + st.text + '）</dd>' +
+      '<dt>条目编号</dt><dd>' + esc(a.id) + '</dd>' +
       '<dt>类别</dt><dd>' + esc(a.category) + '</dd>' +
       '<dt>奖项级别</dt><dd>' + esc(a.level) + '</dd></dl>' +
       (a.needsReview ? '<p style="color:#956000;font-size:13px;margin-bottom:12px">自动识别信息，请核对原文。</p>' : '') +
       (a.noticeText ? '<details style="margin-bottom:16px"><summary>查看录入通知全文（含申报要求）</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px">' + esc(a.noticeText) + '</div></details>' : '') +
-      '<div class="m-actions">' +
-      '<a class="btn primary" href="' + esc(a.url) + '" target="_blank" rel="noopener">查看原文通知 ↗</a>' +
+      sourcesHtml(a) + '<div class="m-actions">' +
+      '<a class="btn primary" href="' + safeUrl(a.url) + '" target="_blank" rel="noopener">查看原文通知 ↗</a>' +
       '<button class="btn" id="m-copy">复制截止日期</button></div>';
     showModal();
     document.getElementById("m-close").addEventListener("click", closeModal);

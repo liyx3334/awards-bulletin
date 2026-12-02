@@ -1,4 +1,5 @@
 import json, os, re, hashlib, sys
+import quality as Q
 from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -13,7 +14,7 @@ def day(s):
  if not s: return ''
  return date.fromisoformat(s).isoformat()
 def stamp(): return datetime.now(TZ).strftime('%Y-%m-%d %H:%M:%S')+' (UTC+8)'
-def identity(a): return [key(a['title']),urlkey(a['url'])]
+def identity(a): return list({urlkey(a['url']),*[urlkey(x['url']) for x in a.get('sources',[]) if x.get('url')]})
 def next_run():
  d=anchor
  while datetime(d.year,d.month,d.day,8,17,tzinfo=TZ)<=now: d+=timedelta(days=14)
@@ -84,7 +85,7 @@ def smart_fields(text, url):
  return dict(title=title,org=org,level=level,category=category,published=pub,deadline=end,url=url)
 
 def manual(op):
- ident=os.environ.get('ITEM_ID','').strip(); old=next((a for a in rows if a['id']==ident),None)
+ ident=os.environ.get('ITEM_ID','').strip(); old=next((a for a in rows if a['id']==ident or ident in [x.get('id') for x in a.get('sources',[])]),None)
  if op in ('edit','delete') and old is None: raise ValueError('编号不存在')
  if op=='delete':
   excluded.extend(identity(old)); rows.remove(old)
@@ -92,7 +93,7 @@ def manual(op):
   raw={k:os.environ.get('FIELD_'+k.upper(),'').strip() for k in ('title','org','level','category','published','deadline','url')}
   raw={k:('' if v=='清空' and k in ('published','deadline') else v) for k,v in raw.items() if v}
   if op=='smart':
-   supplied=raw.copy(); raw=smart_fields(os.environ.get('NOTICE_TEXT',''),raw.get('url','')); raw.update(supplied)
+   supplied=raw.copy(); raw=smart_fields(os.environ.get('NOTICE_TEXT',''),raw.get('url','')); pub,end,points=Q.dates(os.environ.get('NOTICE_TEXT','')); raw.update(title=Q.canonical(raw['title']),published=pub,deadline=end); raw.update(supplied)
   allowed={'title','org','level','category','published','deadline','url'}
   if not isinstance(raw,dict) or set(raw)-allowed: raise ValueError('字段无效')
   a=dict(old or {}); a.update(raw)
@@ -106,7 +107,15 @@ def manual(op):
   if op=='smart':
    a['noticeText']=os.environ.get('NOTICE_TEXT','').strip()
    a['needsReview']=True
-  if old: excluded.extend(set(identity(old))-set(identity(a))); rows[rows.index(old)]=a
+   a['datePoints']=points
+   if Q.rejected(a['title']): raise ValueError('非申报通知')
+  if old:
+   if a.get('sources'):
+    for source in a['sources']:
+     if source['url']==old['url']:
+      source.update({k:v for k,v in raw.items() if k in ('title','org','published','deadline','url')})
+   if 'deadline' in raw: a['dateConflict']=False
+   excluded.extend(set(identity(old))-set(identity(a))); rows[rows.index(old)]=a
   else: rows.append(a); data['excluded']=[x for x in excluded if x not in identity(a)]
  data['lastManual']=stamp()
 
@@ -134,17 +143,16 @@ def crawl():
   candidates=[]
   for link in page.find_all('a',href=True):
    title=' '.join(link.stripped_strings) or link.get('title',''); url=urljoin(s['url'],link['href'])
-   if len(title)<12 or len(title)>180 or not pattern.search(title) or not validurl(url) or urlsplit(url).netloc!=urlsplit(s['url']).netloc or key(title) in seen or urlkey(url) in seen: continue
-   if re.search('公示|获奖名单|表彰决定|颁奖|结果公布',title) and not re.search('申报|提名|推荐',title): continue
+   if len(title)<12 or len(title)>180 or not pattern.search(title) or not validurl(url) or urlsplit(url).netloc!=urlsplit(s['url']).netloc or urlkey(url) in seen: continue
+   if Q.rejected(title): continue
    candidates.append((title,url))
   print('官网扫描',s['org'],'链接数',len(page.find_all('a',href=True)),'候选数',len(candidates))
   for title,url in list(dict.fromkeys(candidates))[:25]:
    try:
-    doc=fetch(url); text=' '.join(doc.stripped_strings); pub,end=dates(text)
-    if pub and date.fromisoformat(pub)<now.date()-timedelta(days=365): continue
-    if key(title) in seen or urlkey(url) in seen: continue
-    cat='成果鉴定' if re.search('成果鉴定|成果评价',title) else '人才资质' if re.search('人才|职称|创新人物',title) else '科技奖励' if s['level'] in ('国家级','省级','省部级','市级','区县级') else '协会奖项'
-    a=dict(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],title=title,org=s['org'],level=s['level'],category=cat,published=pub,deadline=end,url=url,isNew=True)
+    a=Q.extract(fetch(url),title,url,smart_fields)
+    if a['published'] and date.fromisoformat(a['published'])<now.date()-timedelta(days=180): continue
+    if a['published'] and date.fromisoformat(a['published'])>now.date(): continue
+    a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True)
     fresh.append(a); seen.update(identity(a))
    except Exception as e: print('详情失败',url,str(e))
  # Public search interfaces, best effort. No credentials or anti-bot bypass.
@@ -204,17 +212,13 @@ def crawl():
  for engine,title,url in pending:
     stats=search_report[engine]
     title=title.strip()
-    if not validurl(url) or not pattern.search(title) or not re.search('申报|提名|推荐|征集|认定',title) or re.search('获奖名单|结果公示|受理项目|拟获奖|颁奖',title) or key(title) in seen or urlkey(url) in seen: continue
+    if not validurl(url) or not pattern.search(title) or not re.search('申报|提名|推荐|征集|认定',title) or Q.rejected(title) or urlkey(url) in seen: continue
     if urlkey(url) in attempted: continue
     attempted.add(urlkey(url))
     try:
-     doc=fetch(url); heading=doc.find('h1'); title=heading.get_text(' ',strip=True) if heading and pattern.search(heading.get_text(' ',strip=True)) else title
-     text='\n'.join(doc.stripped_strings); pub,end=dates(text)
-     if not pub or date.fromisoformat(pub)<now.date()-timedelta(days=lookback) or date.fromisoformat(pub)>now.date(): continue
-     if end and date.fromisoformat(end)<now.date(): continue
-     a=smart_fields('标题：'+title+'\n'+text,url); a.update(published=pub,deadline=end)
-     if key(title) in seen or urlkey(url) in seen: continue
-     a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True,needsReview=True)
+     a=Q.extract(fetch(url),title,url,smart_fields)
+     if a['published'] and not now.date()-timedelta(days=lookback)<=date.fromisoformat(a['published'])<=now.date(): continue
+     a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True)
      fresh.append(a); seen.update(identity(a)); stats['added']+=1
     except Exception as e: print('搜索详情跳过',url,str(e))
  for engine,stats in search_report.items(): print('搜索统计',engine,stats,flush=True)
@@ -222,13 +226,45 @@ def crawl():
  for a in rows: a['isNew']=False
  rows.extend(fresh); data['lastCrawl']=stamp(); data['crawlReport']=dict(success=success,failed=failures,added=len(fresh),search=search_report); print(data['crawlReport'])
 
+def clean_history():
+ import requests
+ from bs4 import BeautifulSoup
+ from concurrent.futures import ThreadPoolExecutor
+ def check(a):
+  if a.get('manual'):
+   return a,None
+  if Q.rejected(a['title']): return None,'非申报通知'
+  try:
+   r=requests.get(a['url'],timeout=15,headers={'User-Agent':'Mozilla/5.0'}); r.raise_for_status()
+   b=Q.extract(BeautifulSoup(r.content,'html.parser'),a['title'],a['url'],smart_fields)
+   b.update(id=a['id'],isNew=a.get('isNew',False)); return b,None
+  except Exception as e:
+   # Archive rather than delete unverifiable notices; no invented dates.
+   if Q.eligible(a['title']) and not re.search(r'\.\.\.|…',a['title']):
+    b=dict(a); b.update(published='',deadline='',datePoints=[],needsReview=True,reviewReason='原文未能重新核实'); return b,str(e)
+   return None,str(e)
+ old=[]
+ for a in rows:
+  if a.get('manual') or not a.get('sources'): old.append(a); continue
+  for source in a['sources']:
+   b=dict(a); b.pop('sources',None); b.update(source); old.append(b)
+ data.setdefault('cleanupBackups',[]).append({'time':stamp(),'awards':rows.copy()})
+ with ThreadPoolExecutor(max_workers=5) as pool: results=list(pool.map(check,old))
+ rows[:]=[a for a,reason in results if a is not None]
+ data['reviewQueue']=[dict(item=a,reason=reason) for a,(b,reason) in zip(old,results) if reason and reason!='非申报通知']
+ data['lastCleanup']=stamp(); print('历史清洗:',len(old),'保留',len(rows),'待复核',len(data['reviewQueue']))
+
 op=os.environ.get('OP','publish'); event=os.environ.get('GITHUB_EVENT_NAME','')
 if event=='schedule':
  # Cron runs every Sunday, but only alternating Sundays crawl.
  op='crawl' if (now.date()-anchor).days>=0 and (now.date()-anchor).days%14==0 else 'publish'
 if op=='crawl': crawl()
+elif op=='clean': clean_history()
 elif op in ('add','edit','delete','smart'): manual(op)
 elif op!='publish': raise ValueError('未知操作')
+before_merge=len(rows)
+data['awards']=Q.merge(rows)
+print('合并后独立申报机会:',len(data['awards']),'合并条目:',before_merge-len(data['awards']))
 data['nextRun']=next_run(); data['repository']=os.environ.get('GITHUB_REPOSITORY',data.get('repository',''))
 p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
-Path('awards.js').write_text('window.AWARDS_DATA = '+json.dumps({k:v for k,v in data.items() if k!='excluded'},ensure_ascii=False,indent=2)+';\n')
+Path('awards.js').write_text('window.AWARDS_DATA = '+json.dumps({k:v for k,v in data.items() if k not in ('excluded','cleanupBackups','reviewQueue')},ensure_ascii=False,indent=2)+';\n')
