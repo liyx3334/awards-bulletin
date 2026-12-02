@@ -182,9 +182,20 @@ def snapshot(a):
  return {k:copy.deepcopy(a[k]) for k in ('id','url','title','originalTitle','org','published','deadline','datePoints','noticeText','manual','needsReview','dateUnverified','reviewReason') if k in a}
 def merge(rows):
  out=[]; groups={}
+ # Protected groups are installed first and never merged into each other.
+ protected={}; aliases={}
  for a in rows:
-  a=copy.deepcopy(a); a.setdefault('originalTitle',a['title']); a['title']=canonical(a['title']); a.setdefault('sources',[snapshot(a)])
-  g=groupkey(a['title']); existing=groups.get(g) if g else None
+  if a.get('groupProtected'):
+   for g in set(a.get('groupAliases',[]))|{groupkey(a['title'])}:
+    if g: aliases.setdefault(g,set()).add(a['id'])
+ for a in sorted(rows,key=lambda x:not x.get('groupProtected')):
+  a=copy.deepcopy(a); a.setdefault('originalTitle',a['title']); a['title']=a['title'] if a.get('manual') else canonical(a['title']); a.setdefault('sources',[snapshot(a)])
+  g=groupkey(a['title'])
+  if a.get('groupProtected'):
+   out.append(a); protected[a['id']]=a; continue
+  targets=aliases.get(g,set())
+  existing=protected.get(next(iter(targets))) if len(targets)==1 else groups.get(g) if g else None
+  # Ambiguous split aliases remain separate; exact existing URLs are filtered by crawler.
   if existing is None: out.append(a); groups[g]=a if g else None; continue
   known={s['url'] for s in existing['sources']}
   existing['sources'].extend(s for s in a['sources'] if s['url'] not in known)

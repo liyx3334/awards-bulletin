@@ -277,10 +277,20 @@
   }
 
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? esc(u) : '#'; }
-  function sourcesHtml(a) {
+  function manageUrl() { return 'https://github.com/'+(DATA.repository || 'liyx3334/awards-bulletin')+'/actions/workflows/update.yml'; }
+  function copyBtn(value,label) { return '<button type="button" class="op-btn" data-copy="'+esc(value)+'">'+esc(label)+'</button>'; }
+  function manageLink(label) { return '<a class="btn" target="_blank" rel="noopener" href="'+esc(manageUrl())+'">'+esc(label)+'</a>'; }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]'); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var v=b.getAttribute('data-copy');
+    if(navigator.clipboard) navigator.clipboard.writeText(v).then(function(){b.textContent='已复制';}).catch(function(){window.prompt('请复制',v);});
+    else window.prompt('请复制',v);
+  },true);
+  function sourcesHtml(a,management) {
     var sources=a.sources || [a];
     return '<details class="source-list"><summary>相关申报通知（'+sources.length+'个来源）</summary>'+sources.map(function(x,i){
-      return '<div style="padding:10px 4px;border-top:1px solid #dde5f1"><a target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">'+(i+1)+'. '+esc(x.originalTitle||x.title||a.title)+'</a><div class="org">发布：'+fmt(x.published)+' · 截止：'+fmt(x.deadline)+(x.dateUnverified?'（历史记录待核）':'')+'</div>'+ (x.datePoints||[]).map(function(p){return '<div class="org">'+esc(p.type)+'：'+esc(p.date)+(p.time?' '+esc(p.time):'')+(p.inferredYear?'（年份推断）':'')+'<div>'+esc(p.evidence)+'</div></div>';}).join('')+'</div>';
+      return '<div style="padding:10px 4px;border-top:1px solid #dde5f1"><a target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">'+(i+1)+'. '+esc(x.originalTitle||x.title||a.title)+'</a><div class="org">发布：'+fmt(x.published)+' · 截止：'+fmt(x.deadline)+(x.dateUnverified?'（历史记录待核）':'')+'</div>'+ (x.datePoints||[]).map(function(p){return '<div class="org">'+esc(p.type)+'：'+esc(p.date)+(p.time?' '+esc(p.time):'')+(p.inferredYear?'（年份推断）':'')+'<div>'+esc(p.evidence)+'</div></div>';}).join('')+(management?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+copyBtn(x.url,'复制来源链接')+copyBtn(a.id,'复制奖项编号')+manageLink('编辑 / 拆分 / 删除来源')+'</div>':'')+'</div>';
     }).join('')+'</details>';
   }
   // 页眉页脚
@@ -407,12 +417,12 @@
       '<dl>' +
       '<dt>发布日期</dt><dd>' + fmt(a.published) + (a.dateUnverified?'（待核）':'') + '</dd>' +
       '<dt>截止日期</dt><dd>' + fmt(a.deadline) + (a.dateConflict && a.deadlineCandidates ? ' · 来源日期：'+esc(a.deadlineCandidates.join(' / ')) : '') + '（' + st.text + '）</dd>' +
-      '<dt>条目编号</dt><dd>' + esc(a.id) + '</dd>' +
+      '<dt>条目编号</dt><dd>' + esc(a.id) + ' '+copyBtn(a.id,'复制编号')+'</dd>' +
       '<dt>类别</dt><dd>' + esc(a.category) + '</dd>' +
       '<dt>奖项级别</dt><dd>' + esc(a.level) + '</dd></dl>' +
       (a.needsReview ? '<p style="color:#956000;font-size:13px;margin-bottom:12px">自动识别信息，请核对原文。</p>' : '') +
       (a.noticeText ? '<details style="margin-bottom:16px"><summary>查看录入通知全文（含申报要求）</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px">' + esc(a.noticeText) + '</div></details>' : '') +
-      sourcesHtml(a) + '<div class="m-actions">' +
+      sourcesHtml(a,true) + '<div style="margin:12px 0">'+manageLink('编辑 / 合并 / 删除奖项')+'<p class="org">管理操作需登录有权限的 GitHub 账户；复制编号或来源链接后，在 Run workflow 中选择对应操作。</p></div><div class="m-actions">' +
       '<a class="btn primary" href="' + safeUrl(a.url) + '" target="_blank" rel="noopener">查看原文通知 ↗</a>' +
       '<button class="btn" id="m-copy">复制截止日期</button></div>';
     showModal();

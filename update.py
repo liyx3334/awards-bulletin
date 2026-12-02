@@ -113,11 +113,83 @@ def manual(op):
    if a.get('sources'):
     for source in a['sources']:
      if source['url']==old['url']:
-      source.update({k:v for k,v in raw.items() if k in ('title','org','published','deadline','url')})
-   if 'deadline' in raw: a['dateConflict']=False
+      source.update({k:v for k,v in raw.items() if k=='url'})
+   if 'deadline' in raw: a['dateConflict']=False; a['dateUnverified']=False
+   a['manualFields']=sorted(set(a.get('manualFields',[]))|set(raw))
+   if 'title' in raw:
+    a['groupProtected']=True; a['groupAliases']=sorted(set(a.get('groupAliases',[]))|{Q.groupkey(old['title']),Q.groupkey(a['title'])})
    excluded.extend(set(identity(old))-set(identity(a))); rows[rows.index(old)]=a
   else: rows.append(a); data['excluded']=[x for x in excluded if x not in identity(a)]
  data['lastManual']=stamp()
+
+def admin_manage(op):
+ import copy
+ ids=[x for x in re.split(r'[,，、;；\s]+',os.environ.get('ITEM_ID','').strip()) if x]
+ def find(i):
+  hits=[a for a in rows if a['id']==i]
+  if len(hits)!=1: raise ValueError('奖项编号不存在或不唯一: '+i)
+  return hits[0]
+ def sources(a): return copy.deepcopy(a.get('sources') or [Q.snapshot(a)])
+ def raw_fields():
+  r={k:os.environ.get('FIELD_'+k.upper(),'').strip() for k in ('title','org','level','category','published','deadline')}
+  r={k:('' if v=='清空' and k in ('published','deadline') else v) for k,v in r.items() if v}
+  for k in ('published','deadline'):
+   if k in r: r[k]=day(r[k])
+  if 'category' in r and r['category'] not in data['categories']: raise ValueError('类别无效')
+  if 'level' in r and r['level'] not in ['国家级','省部级','省级','市级','区县级','社会力量','行业','待核实']: raise ValueError('级别无效')
+  return r
+ def protect(a):
+  a['manual']=True; a['groupProtected']=True
+  a['groupAliases']=sorted(set(a.get('groupAliases',[]))|{Q.groupkey(t) for t in [a['title']]+[s.get('title','') for s in a['sources']] if Q.groupkey(t)})
+ def refresh(a,raw,force=False):
+  ss=a['sources']; a['url']=ss[0]['url']
+  # Explicit award-level corrections survive source edits and automatic updates.
+  locks=set(a.get('manualFields',[]))
+  for k in ('published','deadline'):
+   if k in raw: locks.add(k)
+   elif k not in locks:
+    vals=sorted({x[k] for x in ss if x.get(k)})
+    a[k]=(vals[-1] if k=='published' else vals[0] if len(vals)==1 else '') if vals else ''
+  a.update(raw); locks.update(raw); a['manualFields']=sorted(locks)
+  ds=sorted({x['deadline'] for x in ss if x.get('deadline')}); a['deadlineCandidates']=ds
+  a['dateConflict']=len(ds)>1 and 'deadline' not in locks
+  if 'deadline' in locks: a['dateUnverified']=False
+  if a.get('noticeText') and not any(x.get('noticeText')==a['noticeText'] for x in ss): a.pop('noticeText',None)
+  a['updated']=True; protect(a)
+ if not ids: raise ValueError('请填写 item_id')
+ raw=raw_fields(); url=os.environ.get('FIELD_URL','').strip()
+ if op=='merge':
+  if len(set(ids))<2: raise ValueError('合并至少需要两个不同奖项编号')
+  selected=[find(i) for i in dict.fromkeys(ids)]; a=selected[0]; combined=[]; seen=set()
+  for b in selected:
+   for source in sources(b):
+    if urlkey(source['url']) not in seen: combined.append(source); seen.add(urlkey(source['url']))
+  a['sources']=combined
+  a['groupAliases']=sorted({k for b in selected for k in b.get('groupAliases',[])}|{Q.groupkey(b['title']) for b in selected if Q.groupkey(b['title'])})
+  for b in selected[1:]: rows.remove(b)
+  refresh(a,raw)
+ else:
+  if len(ids)!=1: raise ValueError('此操作只允许一个奖项编号')
+  a=find(ids[0]); a['sources']=sources(a)
+  matches=[x for x in a['sources'] if url and urlkey(x['url'])==urlkey(url)]
+  if len(matches)!=1: raise ValueError('来源链接不存在或不唯一，请复制来源的原文链接')
+  source=matches[0]
+  if op in ('split','delete_source') and len(a['sources'])<2: raise ValueError('最后一个来源不能拆分或删除，请使用 delete 删除整个奖项')
+  if op=='edit_source':
+   source.update(raw); source['manual']=True
+   if 'title' in raw: source['originalTitle']=raw['title']
+   if 'deadline' in raw: source.pop('datePoints',None); source['dateUnverified']=False
+   refresh(a,{})
+  else:
+   a['sources'].remove(source); refresh(a,{})
+   if op=='delete_source': excluded.append(urlkey(source['url']))
+   else:
+    b={k:copy.deepcopy(a[k]) for k in ('org','level','category') if k in a}; b.update(source); b.update(raw)
+    b['id']='M'+hashlib.sha256(('split:'+source['url']).encode()).hexdigest()[:10]
+    if any(x['id']==b['id'] for x in rows): raise ValueError('拆分编号冲突')
+    b['sources']=[source]; b['manualFields']=list(raw); b['isNew']=False
+    refresh(b,raw); rows.append(b)
+ data['lastManual']=stamp(); print('管理操作成功:',op,ids)
 
 def crawl():
  import requests
@@ -248,8 +320,8 @@ def clean_history():
    b=dict(a)
    if a.get('noticeText'):
     pub,end,points=Q.dates(a['noticeText'],a.get('published',''))
-    if not b.get('published'): b['published']=pub
-    if not b.get('deadline'): b['deadline']=end
+    if not b.get('published') and 'published' not in b.get('manualFields',[]): b['published']=pub
+    if not b.get('deadline') and 'deadline' not in b.get('manualFields',[]): b['deadline']=end
     if points and not b.get('datePoints'): b['datePoints']=points
    return b,None
   if Q.rejected(a['title']): return None,'非申报通知'
@@ -284,6 +356,7 @@ if event=='schedule':
 if op=='crawl': crawl()
 elif op=='clean': clean_history()
 elif op in ('add','edit','delete','smart'): manual(op)
+elif op in ('merge','split','edit_source','delete_source'): admin_manage(op)
 elif op!='publish': raise ValueError('未知操作')
 before_merge=len(rows)
 data['awards']=Q.merge(rows)
