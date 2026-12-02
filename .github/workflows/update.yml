@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 历史清洗'
+        description: '操作：publish 发布 / crawl 抓取 / smart 智能新增 / add 新增 / edit 编辑 / delete 删除 / clean 清洗 / merge 合并 / split 拆分 / edit_source 编辑来源 / delete_source 删除来源'
         type: choice
-        options: [publish, crawl, smart, add, edit, delete, clean]
+        options: [publish, crawl, smart, add, edit, delete, clean, merge, split, edit_source, delete_source]
         default: publish
       item_id:
-        description: '编辑或删除时填写网页条目编号'
+        description: '奖项编号；merge 用逗号分隔多个编号'
         type: string
         required: false
       title:
@@ -38,7 +38,7 @@ on:
         type: string
         required: false
       url:
-        description: '原文链接 HTTP/HTTPS'
+        description: '原文链接；来源操作填指定来源链接'
         type: string
         required: false
       notice_text:
@@ -104,4 +104,3 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-
