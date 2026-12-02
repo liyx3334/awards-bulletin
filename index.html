@@ -267,6 +267,7 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   function statusOf(a) {
+    if (a.dateUnverified) return {key:"unknown", cls:"open", text:"历史日期待核实"};
     if (!a.deadline) return {key:"unknown", cls:"open", text:"截止日期待核实"};
     var diff = Math.round((parse(a.deadline) - today) / DAY);
     if (diff < 0)   return { key: "closed", cls: "closed", text: "已截止" };
@@ -279,7 +280,7 @@
   function sourcesHtml(a) {
     var sources=a.sources || [a];
     return '<details class="source-list"><summary>相关申报通知（'+sources.length+'个来源）</summary>'+sources.map(function(x,i){
-      return '<div style="padding:10px 4px;border-top:1px solid #dde5f1"><a target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">'+(i+1)+'. '+esc(x.originalTitle||x.title||a.title)+'</a><div class="org">发布：'+fmt(x.published)+' · 截止：'+fmt(x.deadline)+'</div>'+ (x.datePoints||[]).map(function(p){return '<div class="org">'+esc(p.type)+'：'+esc(p.date)+'<div>'+esc(p.evidence)+'</div></div>';}).join('')+'</div>';
+      return '<div style="padding:10px 4px;border-top:1px solid #dde5f1"><a target="_blank" rel="noopener" href="'+safeUrl(x.url)+'">'+(i+1)+'. '+esc(x.originalTitle||x.title||a.title)+'</a><div class="org">发布：'+fmt(x.published)+' · 截止：'+fmt(x.deadline)+(x.dateUnverified?'（历史记录待核）':'')+'</div>'+ (x.datePoints||[]).map(function(p){return '<div class="org">'+esc(p.type)+'：'+esc(p.date)+(p.time?' '+esc(p.time):'')+(p.inferredYear?'（年份推断）':'')+'<div>'+esc(p.evidence)+'</div></div>';}).join('')+'</div>';
     }).join('')+'</details>';
   }
   // 页眉页脚
@@ -373,8 +374,8 @@
         '<div class="line2">' +
           '<div class="left"><span class="chip">' + esc(a.category) + '</span>' +
           '<div class="dates">' +
-            '<span>发布 <b>' + fmt(a.published) + '</b></span>' +
-            '<span>截止 <b>' + fmt(a.deadline) + '</b></span>' +
+            '<span>发布 <b>' + fmt(a.published) + (a.dateUnverified?'（待核）':'') + '</b></span>' +
+            '<span>截止 <b>' + fmt(a.deadline) + (a.dateUnverified?'（历史记录待核）':'') + '</b></span>' +
           '</div></div>' +
           '<div class="right"><span class="status ' + st.cls + '">' + st.text + '</span></div>' +
         '</div>' + (a.dateConflict ? '<p class="org">不同来源截止日期不一致，请核对原文</p>' : '') + sourcesHtml(a);
@@ -403,8 +404,8 @@
       '<h2 id="modal-title">' + esc(a.title) + '</h2>' +
       '<div class="m-org">' + esc(a.org) + '</div>' +
       '<dl>' +
-      '<dt>发布日期</dt><dd>' + fmt(a.published) + '</dd>' +
-      '<dt>截止日期</dt><dd>' + fmt(a.deadline) + '（' + st.text + '）</dd>' +
+      '<dt>发布日期</dt><dd>' + fmt(a.published) + (a.dateUnverified?'（待核）':'') + '</dd>' +
+      '<dt>截止日期</dt><dd>' + fmt(a.deadline) + (a.dateConflict && a.deadlineCandidates ? ' · 来源日期：'+esc(a.deadlineCandidates.join(' / ')) : '') + '（' + st.text + '）</dd>' +
       '<dt>条目编号</dt><dd>' + esc(a.id) + '</dd>' +
       '<dt>类别</dt><dd>' + esc(a.category) + '</dd>' +
       '<dt>奖项级别</dt><dd>' + esc(a.level) + '</dd></dl>' +

@@ -28,38 +28,63 @@ def groupkey(t):
  t=re.sub(r'^(?:申报|推荐|提名)','',t)
  # Require explicit award year or numbered edition; don't merge ambiguous evergreen calls.
  return t if re.search(r'20\d{2}年|第[一二三四五六七八九十\d]+届',t) else ''
-D=r'(?:(20\d{2})\s*[年./-]\s*)?(\d{1,2})\s*[月./-]\s*(\d{1,2})\s*日?'
-FULL=r'20\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}\s*日?'
+D=r'(?<!\d)(?:(20\d{2})\s*[年./-]\s*)?(\d{1,2})\s*[月./-]\s*(\d{1,2})(?!\d)\s*(?:日|号)?'
+FULL=r'20\d{2}\s*[年./-]\s*\d{1,2}\s*[月./-]\s*\d{1,2}\s*(?:日|号)?'
+ACT=r'申报|申请|提名|推荐|报送|提交|寄送|寄出|邮寄|发送|填报|上传|受理|报名|材料|延期|延长|截止|递交|送达|报奖|接收|发至|发到|报至|报到'
+PUB=r'发布(?:日期|时间)|发表时间|发布于|更新日期|发布时间|成文日期|印发日期|发文日期|通知日期|发布日期|时间'
 def dates(text, publication=''):
  text=unicodedata.normalize('NFKC',text or '')
+ text=re.sub(r'[\u200b\ufeff]', '', text)
  def parse(m, year=None):
   try: return date(int(m[1] or year),int(m[2]),int(m[3])).isoformat()
   except (ValueError,TypeError): return ''
- pub=publication
- m=re.search(r'(?:发布(?:日期|时间)|发表时间|发布于)\s*:?\s*('+FULL+r')',text)
+ pub=publication if re.fullmatch(r'20\d{2}-\d{2}-\d{2}',publication or '') else ''
+ m=re.search(r'(?:发布(?:日期|时间)|发表时间|发布于|成文日期|印发日期|发文日期|通知日期)\s*[:：]?\s*('+FULL+r')',text)
  if m and not pub: pub=parse(re.fullmatch(D,m[1]))
- # Only accept a dated organizational signature, not arbitrary last date.
- m=re.search(r'(?:学会|协会|联合会|基金会|科技厅|科技局|办公室|委员会)\s*('+FULL+r')\s*$',text.strip())
- if m: pub=parse(re.fullmatch(D,m[1])) or pub
+ # Signature may be followed by attachment names, editor details, or contact text.
+ sig=list(re.finditer(r'(?:学会|协会|联合会|基金会|科技厅|科技局|办公室|委员会|科学技术部|秘书处|工作委员会|奖励办)\s*['+r'：:]*\s*('+FULL+r')(?=\s|$|[。])',text))
+ if sig: pub=parse(re.fullmatch(D,sig[-1][1])) or pub
  points=[]
- for clause in re.split(r'[。；;\n]',text):
-  if not re.search(r'申报|申请|提名|推荐|报送|提交|寄送|寄出|发送|填报|上传|受理|报名|材料|延期|延长|截止',clause): continue
+ # Keep sentences together across HTML inline elements; headings carry context.
+ for clause in re.split(r'[。；;\n]+',text):
+  if not re.search(ACT,clause): continue
   matches=list(re.finditer(D,clause)); year=None
   for i,m in enumerate(matches):
-   if m[1]: year=m[1]
-   v=parse(m,year)
+   explicit=bool(m[1]); inferred=False
+   if explicit: year=m[1]
+   useyear=year or (pub[:4] if pub else None)
+   v=parse(m,useyear)
    if not v: continue
-   before=clause[max(0,m.start()-45):m.start()]; after=clause[m.end():m.end()+45]
-   if not (re.search(r'截止(?:日期|时间)?\s*(?:为|至)?\s*:?\s*$|(?:延期|延长)至\s*$|最迟(?:于)?\s*$|不晚于\s*$',before) or re.match(r'\s*(?:\d{1,2}[:时]\d{0,2}(?:分)?\s*)?(?:前|截止|止|后不再受理)',after) or (i>0 and re.search(r'(?:至|到|[-—~])\s*$',before))): continue
+   if not explicit and not year:
+    inferred=True
+    # A Dec/Jan crossing is possible; don't guess an ambiguous year.
+    if pub and v<pub: continue
+   before=clause[max(0,m.start()-85):m.start()]; after=clause[m.end():m.end()+85]
+   local=clause[max(0,m.start()-85):m.end()+85]
+   clock=re.match(r'\s*(?:[（(]?(?:上午|下午|晚上)?\s*)?(\d{1,2})(?:[:时](\d{1,2})?)(?:分)?[）)]?',after)
+   tail=after[clock.end():] if clock else after
+   direct=bool(re.search(r'(?:截止(?:日期|时间)?|延期|延长|最迟|不晚于|截至|截止到|截止至)\s*(?:为|是|至|到|于)?\s*[:：]?\s*$',before))
+   range_end=i>0 and bool(re.search(r'(?:至|到|[-—–~～])\s*$',before)) and bool(re.search(ACT,clause))
+   before_deadline=bool(re.match(r'\s*(?:之前|以前|前|截止|止|后不再受理|后不予受理|前完成|前将|前把)',tail))
+   if not (direct or range_end or before_deadline): continue
+   if not direct and not range_end and re.search(r'成立|注册|授权|发表|获奖|完成时间|实施时间|应用时间|业绩|出生|任职|有效期|工作年限|成果完成|取得证书',before[-35:]) and not re.search(r'提交|报送|发送|填报|申报|推荐',tail[:35]): continue
    kind='申报单位'
-   if re.search(r'校内|学院内部|本校|各学院',clause): kind='内部截止'
-   elif re.search(r'推荐单位|提名单位',clause) and re.search(r'审核|推荐|提名',clause): kind='推荐审核'
-   elif re.search(r'纸质|寄送|邮寄|寄出',clause): kind='纸质材料'
-   elif re.search(r'网上|系统|在线',clause): kind='网上申报'
-   points.append(dict(date=v,type=kind,evidence=clause.strip()[:500]))
+   if re.search(r'校内|学院内部|本校|各学院|学校内部|校内推荐',local): kind='内部截止'
+   elif re.search(r'(?:推荐|提名)单位.{0,25}(?:审核|推荐|提名|报送)',local) and not re.search(r'申报单位.{0,25}(?:填报|申报)',local): kind='推荐审核'
+   elif re.search(r'纸质|寄送|邮寄|寄出|快递',local): kind='纸质材料'
+   elif re.search(r'网上|系统|在线|网络填报',local): kind='网上申报'
+   elif re.search(r'邮箱|电子邮件|电子版|电子材料',local): kind='电子材料'
+   point=dict(date=v,type=kind,evidence=clause.strip()[:700],inferredYear=inferred,extension=bool(re.search(r'延期|延长',before[-40:])))
+   if clock:
+    h=int(clock[1]); minute=int(clock[2] or 0)
+    if ('下午' in clock[0] or '晚上' in clock[0]) and h<12: h+=12
+    if h<24 and minute<60: point['time']=f'{h:02d}:{minute:02d}'
+   points.append(point)
  points=list({(x['date'],x['type'],x['evidence']):x for x in points}.values())
- main=sorted({x['date'] for x in points if x['type'] in ('申报单位','网上申报','纸质材料')})
- return pub, (main[0] if main else ''),points
+ main=[x for x in points if x['type'] in ('申报单位','网上申报','纸质材料','电子材料')]
+ extensions=[x for x in main if x['extension']]
+ if extensions and len({x['date'] for x in extensions})==1 and len({x['type'] for x in main})==1: main=extensions
+ return pub, min((x['date'] for x in main),default=''),points
 
 def extract(doc, hint, url, smart):
  heading=next((x.get_text(' ',strip=True) for x in doc.select('h1, h2.article-title, .article-title, .news-title, #title, .TRS_Editor + h1') if len(x.get_text(strip=True))>8), '')
@@ -67,13 +92,32 @@ def extract(doc, hint, url, smart):
  title=clean(heading or hint)
  if not eligible(title) or re.search(r'\.\.\.|…',title): raise ValueError('非申报通知或标题不完整: '+title)
  page_pub=''
- for x in doc.select('time[datetime], .publish-time, .pubtime, .article-date, .news-date, .publish-date'):
-  value=x.get('datetime') or x.get_text(' ',strip=True); m=re.search(FULL,value)
+ for x in doc.select('time[datetime], .publish-time, .pubtime, .article-date, .news-date, .publish-date, .pubdate, .date, .info, .article-info, .news-info, #pubtime, #publishTime'):
+  value=x.get('datetime') or x.get_text(' ',strip=True); m=re.search(FULL,value) if x.name=='time' or len(value)<100 else None
   if m:
    page_pub=dates('发布日期:'+m[0])[0]; break
  for x in doc.select('script,style,nav,header,footer,aside,.breadcrumb,.related,.recommend'): x.decompose()
  body=doc.select_one('article, #article, #content, .article-content, .news-content, .TRS_Editor, .v_news_content, .wp_articlecontent, #vsb_content') or doc.body or doc
- text='\n'.join(body.stripped_strings)
+ # Separate block elements but preserve inline dates and sentence fragments.
+ for node in body.select('br'): node.replace_with('\n')
+ for node in body.select('p,li,tr,h2,h3,h4,div'):
+  node.insert_before('\n'); node.append('\n')
+ text=body.get_text('',strip=False)
+ text=re.sub(r'(?<=\d)\s+(?=[年月日号])','',text)
+ text=re.sub(r'(?<=[年月])\s+(?=\d)','',text)
+ text=re.sub(r'[ \t]+',' ',text)
+ if not page_pub:
+  for attr in ('article:published_time','pubdate','publishdate','publish_date','datePublished','PubDate','PublishDate','ArticleDate'):
+   meta=doc.find('meta',attrs={'property':attr}) or doc.find('meta',attrs={'name':attr}) or doc.find('meta',attrs={'itemprop':attr})
+   m=re.search(FULL,meta.get('content','')) if meta else None
+   if m: page_pub=dates('发布日期:'+m[0])[0]; break
+ if not page_pub:
+  headtext=doc.get_text(' ',strip=True)
+  pos=headtext.find(title)
+  if pos>=0:
+   near=headtext[pos+len(title):pos+len(title)+180]
+   m=re.search(r'(?:发布(?:日期|时间)|发表时间|时间|日期)\s*[:：]\s*('+FULL+r')',near)
+   if m: page_pub=dates('发布日期:'+m[1])[0]
  if len(text)<80 or not re.search(r'申报|申请|提名|推荐|征集|受理|报名',text): raise ValueError('正文不足')
  # Keep paragraphs intact even when dates span adjacent HTML elements.
  text=re.sub(r'\n(?=\d{1,2}[月日]|\d{1,2}日)', '', text)
@@ -89,7 +133,7 @@ def extract(doc, hint, url, smart):
  return a
 
 def snapshot(a):
- return {k:copy.deepcopy(a[k]) for k in ('id','url','title','originalTitle','org','published','deadline','datePoints','noticeText','manual','needsReview') if k in a}
+ return {k:copy.deepcopy(a[k]) for k in ('id','url','title','originalTitle','org','published','deadline','datePoints','noticeText','manual','needsReview','dateUnverified','reviewReason') if k in a}
 def merge(rows):
  out=[]; groups={}
  for a in rows:
@@ -107,7 +151,12 @@ def merge(rows):
    for k in ('org','level'):
     if existing.get(k) in ('','待核实',None) and a.get(k) not in ('','待核实',None): existing[k]=a[k]
    ds={s.get('deadline') for s in existing['sources'] if s.get('deadline')}
+   # Preserve source-specific dates; a conflict is not a verified deadline.
    existing['deadline']=next(iter(ds)) if len(ds)==1 else ''
+   existing['deadlineCandidates']=sorted(ds)
+   ps=sorted({s.get('published') for s in existing['sources'] if s.get('published')})
+   if not existing.get('published') and len(ps)==1: existing['published']=ps[0]
    existing['dateConflict']=len(ds)>1
+   existing['dateUnverified']=any(s.get('dateUnverified') for s in existing['sources'])
    existing['needsReview']=True
  return out

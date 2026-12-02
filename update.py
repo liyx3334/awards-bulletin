@@ -230,18 +230,41 @@ def clean_history():
  import requests
  from bs4 import BeautifulSoup
  from concurrent.futures import ThreadPoolExecutor
+ historical={}
+ for backup in data.get('cleanupBackups',[]):
+  for item in backup.get('awards',[]):
+   for source in item.get('sources') or [item]:
+    if not source.get('url'): continue
+    record=historical.setdefault(urlkey(source['url']),{})
+    for field in ('published','deadline'):
+     if source.get(field): record[field]=source[field]
  def check(a):
+  a=dict(a)
+  if not a.get('manual'):
+   for field,value in historical.get(urlkey(a['url']),{}).items():
+    if not a.get(field): a[field]=value; a['dateUnverified']=True
   if a.get('manual'):
-   return a,None
+   # Never overwrite explicit manual corrections. Fill missing dates only.
+   b=dict(a)
+   if a.get('noticeText'):
+    pub,end,points=Q.dates(a['noticeText'],a.get('published',''))
+    if not b.get('published'): b['published']=pub
+    if not b.get('deadline'): b['deadline']=end
+    if points and not b.get('datePoints'): b['datePoints']=points
+   return b,None
   if Q.rejected(a['title']): return None,'非申报通知'
   try:
    r=requests.get(a['url'],timeout=15,headers={'User-Agent':'Mozilla/5.0'}); r.raise_for_status()
    b=Q.extract(BeautifulSoup(r.content,'html.parser'),a['title'],a['url'],smart_fields)
-   b.update(id=a['id'],isNew=a.get('isNew',False)); return b,None
+   b.update(id=a['id'],isNew=a.get('isNew',False))
+   for field in ('published','deadline'):
+    if not b.get(field) and a.get(field):
+     b[field]=a[field]; b['dateUnverified']=True; b['needsReview']=True; b['reviewReason']='部分日期沿用历史记录，未从原文核实'
+   return b,None
   except Exception as e:
    # Archive rather than delete unverifiable notices; no invented dates.
    if Q.eligible(a['title']) and not re.search(r'\.\.\.|…',a['title']):
-    b=dict(a); b.update(published='',deadline='',datePoints=[],needsReview=True,reviewReason='原文未能重新核实'); return b,str(e)
+    b=dict(a); b.update(needsReview=True,reviewReason='原文未能重新核实，保留历史记录日期',dateUnverified=True); return b,str(e)
    return None,str(e)
  old=[]
  for a in rows:
