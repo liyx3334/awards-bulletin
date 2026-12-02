@@ -1,0 +1,299 @@
+{
+  "lookback_days": 180,
+  "engines": [
+    "Bing RSS",
+    "百度",
+    "Google",
+    "DuckDuckGo"
+  ],
+  "topics": [
+    {
+      "query": "国家科学技术奖 提名 通知",
+      "priority": "core"
+    },
+    {
+      "query": "广东省科学技术奖 提名 申报",
+      "priority": "core"
+    },
+    {
+      "query": "广州市 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "佛山市 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "顺德 科技创新奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "深圳 科技奖励 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "粤港澳大湾区 科技创新奖 征集",
+      "priority": "extended"
+    },
+    {
+      "query": "中国轻工业联合会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "家用电器 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "家电 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "智能家居 创新成果 评选",
+      "priority": "extended"
+    },
+    {
+      "query": "中国机械工业 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "机械工程 科技创新奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "机电工程 科学技术奖 推荐",
+      "priority": "extended"
+    },
+    {
+      "query": "中国商业联合会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "消费品 技术创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "中国材料研究学会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "新材料 科技创新奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "功能材料 科技成果奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "复合材料 科学技术奖 提名",
+      "priority": "core"
+    },
+    {
+      "query": "高分子材料 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "塑料工业 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "环境保护 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "环境科学 科技奖励 申报",
+      "priority": "core"
+    },
+    {
+      "query": "环保产业 技术创新奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "大气污染防治 科技成果 征集",
+      "priority": "extended"
+    },
+    {
+      "query": "空气净化 技术创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "室内环境 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "化工 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "石油和化学工业 科技奖励 申报",
+      "priority": "core"
+    },
+    {
+      "query": "催化技术 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "涂料 涂层 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "腐蚀与防护 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "表面工程 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "抗菌材料 技术创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "水处理 科技奖励 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "膜分离 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "节能环保 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "绿色制造 技术创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "能源 热管理 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "制冷空调 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "电工技术 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "电子技术 科学技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "智能制造 科技创新奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "人工智能 科技成果奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "食品科学 科技奖励 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "广东 科技成果转化奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "广东 科技成果评价 鉴定 征集",
+      "priority": "core"
+    },
+    {
+      "query": "中国专利奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "标准创新贡献奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "质量技术奖 申报",
+      "priority": "extended"
+    },
+    {
+      "query": "科技创新人物奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "优秀工程师 推荐 评选",
+      "priority": "core"
+    },
+    {
+      "query": "广东 高级工程师 职称评审",
+      "priority": "core"
+    },
+    {
+      "query": "科学技术奖 申报 通知",
+      "priority": "core"
+    },
+    {
+      "query": "科技进步奖 提名 通知",
+      "priority": "core"
+    },
+    {
+      "query": "技术发明奖 推荐 通知",
+      "priority": "core"
+    },
+    {
+      "query": "广东专利奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "青年科技奖 推荐",
+      "priority": "core"
+    },
+    {
+      "query": "卓越工程师 评选",
+      "priority": "core"
+    },
+    {
+      "query": "中国机械工程学会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国环境科学学会 科学技术奖 提名",
+      "priority": "core"
+    },
+    {
+      "query": "中国环境保护产业协会 环保技术 征集",
+      "priority": "core"
+    },
+    {
+      "query": "中国化工学会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国腐蚀与防护学会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国家用电器协会 科技创新 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国制冷学会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国食品科学技术学会 科技奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国电工技术学会 科学技术奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国自动化学会 科技奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国人工智能学会 科技奖 申报",
+      "priority": "core"
+    },
+    {
+      "query": "中国膜工业协会 科技奖 申报",
+      "priority": "core"
+    }
+  ]
+}

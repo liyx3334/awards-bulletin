@@ -1,9 +1,42 @@
 [
- {"org":"广东省科技厅","level":"省级","url":"https://gdstc.gd.gov.cn/pro/tzgg/"},
- {"org":"中国轻工业联合会","level":"社会力量","url":"http://www.cnlic.org.cn/zhongqingliangonggao/"},
- {"org":"中国商业联合会","level":"社会力量","url":"https://www.cgcc.org.cn/"},
- {"org":"中国复合材料学会","level":"社会力量","url":"https://www.csfcm.org.cn/"},
- {"org":"佛山市高新技术产业协会","level":"市级","url":"http://www.fsht.org.cn/"},
- {"org":"广东省防腐蚀协会","level":"省级","url":"https://gdaa.org.cn/"},
- {"org":"广东省科技成果转化促进会","level":"省级","url":"https://gdkch.org.cn/"}
+  {
+    "org": "广东省科技厅",
+    "level": "省级",
+    "url": "https://gdstc.gd.gov.cn/pro/tzgg/"
+  },
+  {
+    "org": "中国轻工业联合会",
+    "level": "社会力量",
+    "url": "https://www.cnlic.org.cn/lists/27.html"
+  },
+  {
+    "org": "中国商业联合会",
+    "level": "社会力量",
+    "url": "https://www.cgcc.org.cn/"
+  },
+  {
+    "org": "中国复合材料学会",
+    "level": "社会力量",
+    "url": "https://www.csfcm.org.cn/"
+  },
+  {
+    "org": "佛山市高新技术产业协会",
+    "level": "市级",
+    "url": "http://www.fsht.org.cn/"
+  },
+  {
+    "org": "广东省防腐蚀协会",
+    "level": "省级",
+    "url": "https://gdaa.org.cn/"
+  },
+  {
+    "org": "广东省科技成果转化促进会",
+    "level": "省级",
+    "url": "https://gdkch.org.cn/"
+  },
+  {
+    "org": "中国轻工业联合会",
+    "level": "社会力量",
+    "url": "https://cnlic.org.cn/lists/32.html"
+  }
 ]

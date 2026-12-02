@@ -2,7 +2,7 @@ import json, os, re, hashlib, sys
 from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from urllib.parse import urljoin,urlsplit,urlunsplit
+from urllib.parse import urljoin,urlsplit,urlunsplit,urlencode,parse_qs
 TZ=ZoneInfo('Asia/Shanghai'); now=datetime.now(TZ); anchor=date(2026,12,6)
 p=Path('awards.json'); data=json.loads(p.read_text()); rows=data['awards']; excluded=data.setdefault('excluded',[])
 def key(s): return re.sub(r'\s+','',s).strip('。')
@@ -84,7 +84,7 @@ def manual(op):
 def crawl():
  import requests
  from bs4 import BeautifulSoup
- session=requests.Session(); session.headers['User-Agent']='AwardsBulletin/1.0 (public notice indexing)'
+ session=requests.Session(); session.headers['User-Agent']='Mozilla/5.0 (compatible; AwardsBulletin/2.0; public notice indexing)'
  def fetch(url):
   r=session.get(url,timeout=18); r.raise_for_status(); return BeautifulSoup(r.content,'html.parser')
  pattern=re.compile(r'(科技|科学技术|技术进步|科技成果|成果鉴定|成果评价|人才|工程师|职称|专利|创新).{0,35}(奖|申报|提名|推荐|认定|评价|鉴定)|(?:申报|提名|推荐).{0,45}(?:奖|成果|人才|职称)')
@@ -108,6 +108,7 @@ def crawl():
    if len(title)<12 or len(title)>180 or not pattern.search(title) or not validurl(url) or urlsplit(url).netloc!=urlsplit(s['url']).netloc or key(title) in seen or urlkey(url) in seen: continue
    if re.search('公示|获奖名单|表彰决定|颁奖|结果公布',title) and not re.search('申报|提名|推荐',title): continue
    candidates.append((title,url))
+  print('官网扫描',s['org'],'链接数',len(page.find_all('a',href=True)),'候选数',len(candidates))
   for title,url in list(dict.fromkeys(candidates))[:25]:
    try:
     doc=fetch(url); text=' '.join(doc.stripped_strings); pub,end=dates(text)
@@ -117,9 +118,80 @@ def crawl():
     a=dict(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],title=title,org=s['org'],level=s['level'],category=cat,published=pub,deadline=end,url=url,isNew=True)
     fresh.append(a); seen.update(identity(a))
    except Exception as e: print('详情失败',url,str(e))
- if not success: raise RuntimeError('全部来源访问失败，保留旧数据')
+ # Public search interfaces, best effort. No credentials or anti-bot bypass.
+ search_report={}
+ config=json.loads(Path('keywords.json').read_text(encoding='utf-8'))
+ lookback=int(config.get('lookback_days',180))
+ engines=config['engines']; topics=config['topics']
+ # Cover every topic and both years; rotate the secondary engine by biweekly cycle.
+ cycle=max(0,(now.date()-anchor).days//14)
+ plan={e:[] for e in engines}
+ for i,t in enumerate(topics):
+  for j,y in enumerate((now.year,now.year+1)):
+   e=engines[(i+j+cycle)%len(engines)]
+   plan[e].append(t['query']+' '+str(y))
+   if t['priority']=='core': plan[engines[(i+j+cycle+1)%len(engines)]].append(t['query']+' '+str(y))
+ print('搜索计划',len(topics),'主题',sum(map(len,plan.values())),'查询',flush=True)
+
+ def search_links(engine,q):
+  from xml.etree import ElementTree as ET
+  client=requests.Session(); client.headers.update(session.headers)
+  if engine=='Bing RSS':
+   r=client.get('https://www.bing.com/search',params={'q':q,'format':'rss'},timeout=10); r.raise_for_status()
+   root=ET.fromstring(r.content)
+   return [(x.findtext('title',''),x.findtext('link','')) for x in root.findall('.//item')]
+  endpoint,selector={'百度':('https://www.baidu.com/s','h3 a'),'Google':('https://www.google.com/search','a:has(h3)'),'DuckDuckGo':('https://html.duckduckgo.com/html/','a.result__a')}[engine]
+  r=client.get(endpoint,params={('wd' if engine=='百度' else 'q'):q},timeout=10); r.raise_for_status(); page=BeautifulSoup(r.content,'html.parser'); out=[]
+  for a in page.select(selector):
+   u=urljoin(endpoint,a.get('href','')); parsed=urlsplit(u); params=parse_qs(parsed.query)
+   if engine=='Google' and parsed.path=='/url': u=(params.get('q') or params.get('url') or [''])[0]
+   if engine=='DuckDuckGo' and 'uddg' in params: u=params['uddg'][0]
+   # Skip opaque redirect links rather than attempting to circumvent blocks.
+   if not validurl(u) or any(x in urlsplit(u).netloc.lower() for x in ('google.','baidu.','bing.','duckduckgo.')): continue
+   out.append((' '.join(a.stripped_strings),u))
+  return out
+ pending=[]
+ from concurrent.futures import ThreadPoolExecutor
+ from collections import deque
+ # Each engine runs sequentially; different engines can run in parallel.
+ # On repeated access errors, stop using that engine and report missed queries.
+ def run_engine(engine,queries):
+  stats=dict(planned=len(queries),queries=0,results=0,added=0,errors=0,empty=0,skipped=0); found=[]; consecutive=0
+  for q in queries:
+   try:
+    links=search_links(engine,q); stats['queries']+=1; stats['results']+=len(links); consecutive=0
+    if not links: stats['empty']+=1
+    found.extend((engine,title,url) for title,url in links[:10])
+   except Exception as e:
+    stats['errors']+=1; consecutive+=1; print('搜索失败',engine,q,str(e),flush=True)
+    if consecutive>=3: break
+  stats['skipped']=stats['planned']-stats['queries']-stats['errors']
+  return engine,stats,found
+ with ThreadPoolExecutor(max_workers=len(engines)) as pool:
+  for engine,stats,found in pool.map(lambda e:run_engine(e,plan[e]),engines):
+   search_report[engine]=stats; pending.extend(found)
+ print('搜索候选总数',len(pending),flush=True)
+ attempted=set()
+ for engine,title,url in pending:
+    stats=search_report[engine]
+    title=title.strip()
+    if not validurl(url) or not pattern.search(title) or not re.search('申报|提名|推荐|征集|认定',title) or re.search('获奖名单|结果公示|受理项目|拟获奖|颁奖',title) or key(title) in seen or urlkey(url) in seen: continue
+    if urlkey(url) in attempted: continue
+    attempted.add(urlkey(url))
+    try:
+     doc=fetch(url); heading=doc.find('h1'); title=heading.get_text(' ',strip=True) if heading and pattern.search(heading.get_text(' ',strip=True)) else title
+     text='\n'.join(doc.stripped_strings); pub,end=dates(text)
+     if not pub or date.fromisoformat(pub)<now.date()-timedelta(days=lookback) or date.fromisoformat(pub)>now.date(): continue
+     if end and date.fromisoformat(end)<now.date(): continue
+     a=smart_fields('标题：'+title+'\n'+text,url); a.update(published=pub,deadline=end)
+     if key(title) in seen or urlkey(url) in seen: continue
+     a.update(id='A'+hashlib.sha256(url.encode()).hexdigest()[:10],isNew=True,needsReview=True)
+     fresh.append(a); seen.update(identity(a)); stats['added']+=1
+    except Exception as e: print('搜索详情跳过',url,str(e))
+ for engine,stats in search_report.items(): print('搜索统计',engine,stats,flush=True)
+ if not success and not any(x['results'] for x in search_report.values()): raise RuntimeError('全部来源访问失败，保留旧数据')
  for a in rows: a['isNew']=False
- rows.extend(fresh); data['lastCrawl']=stamp(); data['crawlReport']=dict(success=success,failed=failures,added=len(fresh)); print(data['crawlReport'])
+ rows.extend(fresh); data['lastCrawl']=stamp(); data['crawlReport']=dict(success=success,failed=failures,added=len(fresh),search=search_report); print(data['crawlReport'])
 
 op=os.environ.get('OP','publish'); event=os.environ.get('GITHUB_EVENT_NAME','')
 if event=='schedule':
