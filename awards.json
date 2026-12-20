@@ -1049,8 +1049,40 @@
             }
           ],
           "needsReview": true
+        },
+        {
+          "id": "A871ed56817",
+          "url": "https://www.gdkch.org.cn/4/34134/2232792",
+          "title": "2026年度广东省科技成果转化促进会科学技术奖的通知 - 广东省科技成果转化促进会",
+          "originalTitle": "关于组织申报2026年广东省科技成果转化促进会科学技术奖的通知 - 广东省科技成果转化促进会",
+          "org": "广东省科技成果转化促进会",
+          "published": "",
+          "deadline": "2026-10-31",
+          "datePoints": [
+            {
+              "date": "2026-10-31",
+              "type": "申报单位",
+              "evidence": "(一)申报周期:2026年6月29日起至2026年10月31日",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2026-10-31",
+              "type": "纸质材料",
+              "evidence": "(二)纸质材料:须于2026年10月31日前送达(以邮戳日期为准)粤科转会科学技术奖奖励办公室,逾期一律不予受理",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": true
         }
-      ]
+      ],
+      "updated": true,
+      "deadlineCandidates": [
+        "2026-10-31"
+      ],
+      "dateConflict": false,
+      "dateUnverified": false
     },
     {
       "title": "2025年度中国轻工业联合会科学技术奖励申报工作的通知 - 综合业务部 - 中国轻工业联合会",
@@ -1993,7 +2025,7 @@
       ],
       "needsReview": true,
       "id": "Abafdd9183d",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Abafdd9183d",
@@ -2037,7 +2069,7 @@
       ],
       "needsReview": true,
       "id": "Ae66c22a0fe",
-      "isNew": true,
+      "isNew": false,
       "sources": [
         {
           "id": "Ae66c22a0fe",
@@ -2060,33 +2092,331 @@
           "needsReview": true
         }
       ]
+    },
+    {
+      "title": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知",
+      "org": "厦门市科学技术奖励委员会办公室",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2026-12-25",
+      "url": "https://www.yfbzb.com/inviteBid/detail/20261215_657349634.html",
+      "originalTitle": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知",
+      "datePoints": [
+        {
+          "date": "2026-12-25",
+          "type": "电子材料",
+          "evidence": "请于2026年12月25日前将征集表电子版和盖章扫描件发送至市奖励办邮箱",
+          "inferredYear": false,
+          "extension": false
+        }
+      ],
+      "needsReview": true,
+      "id": "A345947c062",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A345947c062",
+          "url": "https://www.yfbzb.com/inviteBid/detail/20261215_657349634.html",
+          "title": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知",
+          "originalTitle": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知",
+          "org": "厦门市科学技术奖励委员会办公室",
+          "published": "",
+          "deadline": "2026-12-25",
+          "datePoints": [
+            {
+              "date": "2026-12-25",
+              "type": "电子材料",
+              "evidence": "请于2026年12月25日前将征集表电子版和盖章扫描件发送至市奖励办邮箱",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知 - 科策云",
+      "org": "厦门市科学技术奖励委员会办公室",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "2026-12-15",
+      "deadline": "2026-12-25",
+      "url": "https://www.keceyun.com/policy/newsdetail/826700.html",
+      "originalTitle": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知 - 科策云",
+      "datePoints": [
+        {
+          "date": "2026-12-25",
+          "type": "电子材料",
+          "evidence": "请于2026年12月25日前将征集表电子版和盖章扫描件发送至市奖励办邮箱",
+          "inferredYear": false,
+          "extension": false
+        }
+      ],
+      "needsReview": false,
+      "id": "A4b3ea1285c",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A4b3ea1285c",
+          "url": "https://www.keceyun.com/policy/newsdetail/826700.html",
+          "title": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知 - 科策云",
+          "originalTitle": "厦门市科学技术奖励委员会办公室关于征集2027年度国家科学技术奖储备项目的通知 - 科策云",
+          "org": "厦门市科学技术奖励委员会办公室",
+          "published": "2026-12-15",
+          "deadline": "2026-12-25",
+          "datePoints": [
+            {
+              "date": "2026-12-25",
+              "type": "电子材料",
+              "evidence": "请于2026年12月25日前将征集表电子版和盖章扫描件发送至市奖励办邮箱",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "title": "2026年度粤港科技创新联合资助专题申报时间、条件要求、扶持奖励",
+      "org": "待核实",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2026-12-11",
+      "url": "https://www.gdktzx.com/detail/24378.html",
+      "originalTitle": "2026年度粤港科技创新联合资助专题申报时间、条件要求、扶持奖励",
+      "datePoints": [
+        {
+          "date": "2026-12-11",
+          "type": "网上申报",
+          "evidence": "申报单位网上集中申报时间为2026年10月12日至2026年12月11日17:00,主管部门网上审核推荐截止时间为2026年12月18日17:00",
+          "inferredYear": false,
+          "extension": false,
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-18",
+          "type": "网上申报",
+          "evidence": "申报单位网上集中申报时间为2026年10月12日至2026年12月11日17:00,主管部门网上审核推荐截止时间为2026年12月18日17:00",
+          "inferredYear": false,
+          "extension": false,
+          "time": "17:00"
+        }
+      ],
+      "needsReview": true,
+      "id": "Aca3a941286",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "Aca3a941286",
+          "url": "https://www.gdktzx.com/detail/24378.html",
+          "title": "2026年度粤港科技创新联合资助专题申报时间、条件要求、扶持奖励",
+          "originalTitle": "2026年度粤港科技创新联合资助专题申报时间、条件要求、扶持奖励",
+          "org": "待核实",
+          "published": "",
+          "deadline": "2026-12-11",
+          "datePoints": [
+            {
+              "date": "2026-12-11",
+              "type": "网上申报",
+              "evidence": "申报单位网上集中申报时间为2026年10月12日至2026年12月11日17:00,主管部门网上审核推荐截止时间为2026年12月18日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            },
+            {
+              "date": "2026-12-18",
+              "type": "网上申报",
+              "evidence": "申报单位网上集中申报时间为2026年10月12日至2026年12月11日17:00,主管部门网上审核推荐截止时间为2026年12月18日17:00",
+              "inferredYear": false,
+              "extension": false,
+              "time": "17:00"
+            }
+          ],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "遴选2027年度湖北省科学技术奖励备选项目的通知",
+      "org": "科学技术发展研究院",
+      "level": "待核实",
+      "category": "科技奖励",
+      "published": "",
+      "deadline": "2025-06-30",
+      "url": "https://kxyj.yangtzeu.edu.cn/info/1093/9418.htm",
+      "originalTitle": "关于征集遴选2027年度湖北省科学技术奖励备选项目的通知",
+      "datePoints": [
+        {
+          "date": "2025-06-30",
+          "type": "申报单位",
+          "evidence": "2.提名自然科学奖项目提供的代表性论文论著应当于2025年6月30日前公开发表,技术发明奖、科学技术进步奖项目应当于2025年6月30日前完成整体技术应用",
+          "inferredYear": false,
+          "extension": false
+        },
+        {
+          "date": "2026-10-20",
+          "type": "纸质材料",
+          "evidence": "3.请于2026年10月20日前,学院(部)收齐汇总后将《2027年度提名备案项目汇总表》(附表3)及《2027年度湖北省科学技术奖励提名备选项目基本情况表》(附表2)纸质(签字、盖章)及电子版报送科学技术发展研究院成果与奖励管理科",
+          "inferredYear": false,
+          "extension": false
+        }
+      ],
+      "needsReview": true,
+      "id": "A5722a11b9c",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A5722a11b9c",
+          "url": "https://kxyj.yangtzeu.edu.cn/info/1093/9418.htm",
+          "title": "遴选2027年度湖北省科学技术奖励备选项目的通知",
+          "originalTitle": "关于征集遴选2027年度湖北省科学技术奖励备选项目的通知",
+          "org": "科学技术发展研究院",
+          "published": "",
+          "deadline": "2025-06-30",
+          "datePoints": [
+            {
+              "date": "2025-06-30",
+              "type": "申报单位",
+              "evidence": "2.提名自然科学奖项目提供的代表性论文论著应当于2025年6月30日前公开发表,技术发明奖、科学技术进步奖项目应当于2025年6月30日前完成整体技术应用",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2026-10-20",
+              "type": "纸质材料",
+              "evidence": "3.请于2026年10月20日前,学院(部)收齐汇总后将《2027年度提名备案项目汇总表》(附表3)及《2027年度湖北省科学技术奖励提名备选项目基本情况表》(附表2)纸质(签字、盖章)及电子版报送科学技术发展研究院成果与奖励管理科",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2027年度中国钢铁工业协会中国金属学会冶金科学技术奖申报通知",
+      "org": "中国钢铁工业协会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "2026-12-02",
+      "deadline": "",
+      "url": "https://www.csm.org.cn/col/col6326/art/2026/art_03f63fd7d0e6c7e2722b85fd762a78af.html",
+      "originalTitle": "关于申报2027年中国钢铁工业协会中国金属学会冶金科学技术奖的通知",
+      "datePoints": [],
+      "needsReview": true,
+      "id": "A8e5b787a6a",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A8e5b787a6a",
+          "url": "https://www.csm.org.cn/col/col6326/art/2026/art_03f63fd7d0e6c7e2722b85fd762a78af.html",
+          "title": "2027年度中国钢铁工业协会中国金属学会冶金科学技术奖申报通知",
+          "originalTitle": "关于申报2027年中国钢铁工业协会中国金属学会冶金科学技术奖的通知",
+          "org": "中国钢铁工业协会",
+          "published": "2026-12-02",
+          "deadline": "",
+          "datePoints": [],
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "title": "2027年度稀土科学技术奖的通知 - 中国稀土学会",
+      "org": "中国稀土学会",
+      "level": "社会力量",
+      "category": "协会奖项",
+      "published": "",
+      "deadline": "2026-12-31",
+      "url": "https://www.cs-re.org.cn/award/a4734.html",
+      "originalTitle": "关于申报2027年度稀土科学技术奖的通知 - 中国稀土学会",
+      "datePoints": [
+        {
+          "date": "2026-12-31",
+          "type": "申报单位",
+          "evidence": "1、申请项目原则上应是5年以内的科技成果(完成日期在2022年1月1日至2026年12月31日),成果证明材料如发表的论文、成果鉴定和所获奖励等必须与申报项目密切相关,不得罗列与申报项目无关的材料",
+          "inferredYear": false,
+          "extension": false
+        },
+        {
+          "date": "2027-04-30",
+          "type": "纸质材料",
+          "evidence": "申报截止时间:2027年4月30日(以网络填报完成日期为准,纸质材料以邮戳为准)",
+          "inferredYear": false,
+          "extension": false
+        }
+      ],
+      "needsReview": true,
+      "id": "A20b4a65309",
+      "isNew": true,
+      "sources": [
+        {
+          "id": "A20b4a65309",
+          "url": "https://www.cs-re.org.cn/award/a4734.html",
+          "title": "2027年度稀土科学技术奖的通知 - 中国稀土学会",
+          "originalTitle": "关于申报2027年度稀土科学技术奖的通知 - 中国稀土学会",
+          "org": "中国稀土学会",
+          "published": "",
+          "deadline": "2026-12-31",
+          "datePoints": [
+            {
+              "date": "2026-12-31",
+              "type": "申报单位",
+              "evidence": "1、申请项目原则上应是5年以内的科技成果(完成日期在2022年1月1日至2026年12月31日),成果证明材料如发表的论文、成果鉴定和所获奖励等必须与申报项目密切相关,不得罗列与申报项目无关的材料",
+              "inferredYear": false,
+              "extension": false
+            },
+            {
+              "date": "2027-04-30",
+              "type": "纸质材料",
+              "evidence": "申报截止时间:2027年4月30日(以网络填报完成日期为准,纸质材料以邮戳为准)",
+              "inferredYear": false,
+              "extension": false
+            }
+          ],
+          "needsReview": true
+        }
+      ]
     }
   ],
-  "lastCrawl": "2026-12-06 09:23:13 (UTC+8)",
+  "lastCrawl": "2026-12-20 09:03:07 (UTC+8)",
   "lastManual": "2026-12-03 00:12:47 (UTC+8)",
-  "nextRun": "2026-12-20 08:17 (UTC+8)",
+  "nextRun": "2027-01-03 08:17 (UTC+8)",
   "excluded": [
     "http://www.fsht.org.cn/jchg/10550.jhtml",
     "https://example.com/awards-test-2027"
   ],
   "repository": "liyx3334/awards-bulletin",
   "crawlReport": {
-    "success": 7,
+    "success": 6,
     "failed": [
+      "广东省科技厅",
       "中国商业联合会"
     ],
-    "added": 5,
+    "added": 7,
     "search": {
       "Bing RSS": {
-        "planned": 57,
-        "queries": 57,
-        "results": 568,
+        "planned": 53,
+        "queries": 53,
+        "results": 481,
         "added": 0,
         "errors": 0,
         "empty": 0,
         "skipped": 0
       },
       "百度": {
+        "planned": 57,
+        "queries": 57,
+        "results": 0,
+        "added": 0,
+        "errors": 0,
+        "empty": 57,
+        "skipped": 0
+      },
+      "Google": {
         "planned": 62,
         "queries": 62,
         "results": 0,
@@ -2095,22 +2425,13 @@
         "empty": 62,
         "skipped": 0
       },
-      "Google": {
+      "DuckDuckGo": {
         "planned": 58,
         "queries": 58,
-        "results": 0,
-        "added": 0,
+        "results": 96,
+        "added": 7,
         "errors": 0,
-        "empty": 58,
-        "skipped": 0
-      },
-      "DuckDuckGo": {
-        "planned": 53,
-        "queries": 53,
-        "results": 99,
-        "added": 5,
-        "errors": 0,
-        "empty": 43,
+        "empty": 48,
         "skipped": 0
       }
     }
@@ -6349,7 +6670,7 @@
     }
   ],
   "lastCleanup": "2026-12-02 23:13:25 (UTC+8)",
-  "dataVersion": "49053186663-1-48b0dd674edc",
+  "dataVersion": "50562299370-1-151fd5a7548d",
   "excludedGroups": [],
   "batchBackups": [
     {
