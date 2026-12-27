@@ -20,7 +20,7 @@ window.AWARDS_DATA = {
   "lastCleanup": "2026-12-02 23:13:25 (UTC+8)",
   "nextRun": "2027-01-03 08:17 (UTC+8)",
   "repository": "liyx3334/awards-bulletin",
-  "dataVersion": "50562299370-1-151fd5a7548d",
+  "dataVersion": "52035522584-1-151fd5a7548d",
   "awards": [
     {
       "title": "2026年度创新广州科学技术奖申报工作的通知-科研院",
